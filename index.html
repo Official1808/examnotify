@@ -265,8 +265,12 @@
     let currentCategory = "all";
     let editingId = null;
 
+    // Clean URL slug detection (/2027/up-police-constable-dec26/ OR ?post=...)
     const urlParams = new URLSearchParams(window.location.search);
-    const activePostSlug = urlParams.get("post");
+    const cleanPath = window.location.pathname;
+    const activePostSlug =
+      urlParams.get("post") ||
+      (cleanPath !== "/" && cleanPath !== "/index.html" ? cleanPath : null);
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
@@ -319,8 +323,11 @@
       return [...customPosts, ...livePosts].filter((p) => !EXACT_SKIP.has((p.title || "").toLowerCase().trim()));
     }
 
+    // Clean URL generator: /2027/up-police-constable-dec26/
     function postHref(post) {
-      if (post.slug && post.slug !== "/") return `?post=${encodeURIComponent(post.slug)}`;
+      if (post.slug && post.slug !== "/") {
+        return post.slug.startsWith("/") ? post.slug : `/${post.slug}`;
+      }
       return post.link || "#";
     }
 
@@ -444,11 +451,11 @@
         <!-- Top 8 Highlight Tiles -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2.5">${tilesHtml}</section>
 
-        <!-- Phone: 1 column | Desktop: 3 columns ek saath -->
+        <!-- Phone: 1 column | Desktop: Left Results | Middle Admit Card | Right Latest Jobs -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4 items-start">
-          ${renderCategoryBox("job", byCat("job"))}
           ${renderCategoryBox("result", byCat("result"))}
           ${renderCategoryBox("admit", byCat("admit"))}
+          ${renderCategoryBox("job", byCat("job"))}
         </section>
 
         <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4 items-start">
