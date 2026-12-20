@@ -42,6 +42,39 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Full live notification detail styling */
+    .detail-rich h1, .detail-rich h2, .detail-rich h3, .detail-rich h4 {
+      color: #ab183d;
+      font-weight: 800;
+      margin: 14px 0 6px;
+    }
+    .detail-rich table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 13px;
+    }
+    .detail-rich th, .detail-rich td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      vertical-align: top;
+    }
+    .detail-rich a {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .detail-rich ul, .detail-rich ol {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+      list-style: revert;
+    }
+    .detail-rich img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
   </style>
 </head>
 <body class="text-gray-900 min-h-screen flex flex-col">
@@ -118,7 +151,7 @@
 
   <!-- Notification Detail Modal -->
   <div id="detailModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3" aria-hidden="true">
-    <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-lg border-2 border-crimson shadow-2xl">
+    <div class="bg-white w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-lg border-2 border-crimson shadow-2xl">
       <div class="bg-crimson text-white px-4 py-3 flex items-start justify-between gap-3 sticky top-0 z-10">
         <div>
           <span id="modalCatBadge" class="inline-block bg-white/20 text-[11px] font-bold uppercase px-2 py-0.5 rounded mb-1"></span>
@@ -136,6 +169,7 @@
 
   <script>
     const API_URL = "https://examnotify-sync.examnotify.workers.dev/api/updates";
+    const DETAIL_API_URL = "https://examnotify-sync.examnotify.workers.dev/api/detail";
     const STORAGE_CUSTOM_KEY = "examnotify_custom_posts_v1";
     const STORAGE_SAVED_KEY = "examnotify_saved_ids_v1";
 
@@ -213,7 +247,7 @@
     let livePosts = [];
     let customPosts = loadCustomPosts();
     let savedIds = new Set(loadSavedIds());
-    let currentView = "home"; // home | saved | admin | category
+    let currentView = "home";
     let currentCategory = "all";
     let editingId = null;
 
@@ -663,6 +697,27 @@
         const text = `${p.title}\nCategory: ${CATEGORIES[p.category]?.label}\nOrg: ${p.organization}\nLink: ${p.link}`;
         navigator.clipboard.writeText(text).then(() => showToast("Summary copied to clipboard!", "success"));
       };
+
+      // Fetch full live details (dates, fees, vacancy table, links) from Worker
+      if (p.isLive && p.link && p.link.startsWith("https://sarkariresult.com.cm/")) {
+        const box = document.createElement("div");
+        box.className = "detail-rich border-t-2 border-crimson pt-3 mt-2 text-xs md:text-sm";
+        box.innerHTML = `<p class="text-gray-500 font-semibold py-4 text-center">Loading full notification details...</p>`;
+        document.getElementById("modalContent").appendChild(box);
+
+        fetch(`${DETAIL_API_URL}?url=${encodeURIComponent(p.link)}`)
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.ok && d.contentHtml) {
+              box.innerHTML = d.contentHtml;
+            } else {
+              box.innerHTML = `<p class="text-amber-700 bg-amber-50 p-3 rounded border border-amber-200">Full details abhi load nahi ho paye — upar "Click Here" link se direct notification dekhein.</p>`;
+            }
+          })
+          .catch(() => {
+            box.innerHTML = `<p class="text-amber-700 bg-amber-50 p-3 rounded border border-amber-200">Full details fetch karne mein error aaya — upar "Click Here" link use karein.</p>`;
+          });
+      }
 
       const modal = document.getElementById("detailModal");
       modal.classList.remove("hidden");
