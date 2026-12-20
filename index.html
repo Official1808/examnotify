@@ -699,7 +699,7 @@
       };
 
       // Fetch full live details (dates, fees, vacancy table, links) from Worker
-      if (p.isLive && p.link && p.link.startsWith("https://sarkariresult.com.cm/")) {
+      if (p.isLive && p.link && p.link.includes("sarkariresult.com")) {
         const box = document.createElement("div");
         box.className = "detail-rich border-t-2 border-crimson pt-3 mt-2 text-xs md:text-sm";
         box.innerHTML = `<p class="text-gray-500 font-semibold py-4 text-center">Loading full notification details...</p>`;
