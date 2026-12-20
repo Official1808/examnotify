@@ -35,16 +35,26 @@
     .detail-rich th, .detail-rich td { border: 1px solid #cbd5e1; padding: 7px 9px; vertical-align: top; }
     .detail-rich a { color: #1d4ed8; font-weight: 700; text-decoration: underline; }
     .detail-rich ul, .detail-rich ol { padding-left: 20px; margin: 6px 0 12px; list-style: revert; }
-    .detail-rich img { max-width: 100%; height: auto; border-radius: 6px; }
+    .detail-rich img, .detail-rich .social-grid, .detail-rich .srapp-wrap { display: none !important; }
   </style>
 </head>
 <body class="text-gray-900 min-h-screen flex flex-col">
 
-  <header class="bg-crimson text-white text-center py-5 px-3">
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">ExamNotify.xyz</h1>
-    <p class="text-xs md:text-sm text-rose-100 mt-1 font-medium">
-      Sarkari Result, Latest Govt Jobs, Admit Card, Answer Key, Syllabus &amp; Admissions
-    </p>
+  <!-- Header with Custom ExamNotify Logo -->
+  <header class="bg-crimson text-white py-4 px-3">
+    <div class="max-w-6xl mx-auto flex flex-col items-center justify-center text-center gap-1">
+      <a href="/" class="flex items-center gap-2.5">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ExamNotify Logo">
+          <rect width="48" height="48" rx="10" fill="#ffffff"/>
+          <path d="M13 13H35V18H19V22H32V26.5H19V30H35V35H13V13Z" fill="#ab183d"/>
+          <circle cx="36" cy="12" r="5" fill="#10b981"/>
+        </svg>
+        <span class="text-3xl md:text-4xl font-extrabold tracking-tight">ExamNotify.xyz</span>
+      </a>
+      <p class="text-xs md:text-sm text-rose-100 font-medium">
+        Latest Govt Jobs, Results, Admit Card, Answer Key, Syllabus &amp; Admissions
+      </p>
+    </div>
   </header>
 
   <nav class="bg-charcoal text-white sticky top-0 z-30 shadow">
@@ -64,12 +74,12 @@
 
   <main class="max-w-6xl w-full mx-auto px-3 py-4 flex-1 space-y-4">
     <section id="toolbarSection" class="bg-white rounded-lg border border-gray-300 p-3 shadow-sm flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
-      <input id="searchInput" type="text" placeholder="Search title, organization, summary, eligibility..." class="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson" />
+      <input id="searchInput" type="text" placeholder="Search title, organization, exam..." class="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson" />
       <select id="categoryFilter" class="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-crimson">
         <option value="all">All Categories</option>
       </select>
       <button id="clearSearchBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-semibold px-4 py-2 rounded-md transition">Clear</button>
-      <span id="liveStatusPill" class="text-xs font-bold px-3 py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap">Loading live...</span>
+      <span id="liveStatusPill" class="text-xs font-bold px-3 py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap">Live</span>
     </section>
 
     <section id="tickerSection" class="bg-white border border-gray-300 rounded-md overflow-hidden flex items-center text-sm shadow-sm">
@@ -84,13 +94,13 @@
     <section class="bg-white border-2 border-gray-300 rounded-md p-4 text-xs md:text-sm text-gray-700 space-y-1.5">
       <h3 class="font-bold text-crimson text-sm md:text-base">Disclaimer &amp; About ExamNotify.xyz</h3>
       <p>
-        ExamNotify.xyz aggregates live recruitment, result, admit card, answer key, syllabus, certificate, and admission updates automatically every 20 minutes. Always verify dates, fees, eligibility, and official links directly on the respective official government portals before applying.
+        ExamNotify.xyz provides timely recruitment, result, admit card, answer key, syllabus, certificate, and admission updates. Always verify dates, fees, eligibility, and official links directly on the respective official government portals before applying.
       </p>
     </section>
   </main>
 
   <footer class="bg-charcoal text-gray-300 text-center text-xs py-4 px-3 mt-6">
-    © <span id="yearNow"></span> ExamNotify.xyz — Automated Indian Government Job &amp; Exam Portal
+    © <span id="yearNow"></span> ExamNotify.xyz — Indian Government Job &amp; Exam Portal
   </footer>
 
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
@@ -98,6 +108,7 @@
   <script>
     const API_URL = "https://examnotify-sync.examnotify.workers.dev/api/updates";
     const DETAIL_API_URL = "https://examnotify-sync.examnotify.workers.dev/api/detail";
+    const STORAGE_CACHE_KEY = "examnotify_live_cache_v2";
     const STORAGE_CUSTOM_KEY = "examnotify_custom_posts_v1";
     const STORAGE_SAVED_KEY = "examnotify_saved_ids_v1";
     const ADMIN_PASSWORD = "ChangeThisStrongPass@2026";
@@ -117,7 +128,13 @@
       important: { label: "Important", homeLimit: 12 }
     };
 
-    let livePosts = [];
+    const EXACT_SKIP = new Set([
+      "admit card", "latest job", "latest jobs", "result", "results",
+      "answer key", "syllabus", "admission", "certificate", "important"
+    ]);
+
+    // Instant load from cache (0ms, no loading flash)
+    let livePosts = loadCachedPosts();
     let customPosts = loadCustomPosts();
     let savedIds = new Set(loadSavedIds());
     let currentView = "home";
@@ -144,6 +161,15 @@
       setTimeout(() => el.remove(), 2600);
     }
 
+    function loadCachedPosts() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_CACHE_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch { return []; }
+    }
+    function saveCachedPosts(items) {
+      try { localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(items)); } catch {}
+    }
     function loadCustomPosts() {
       try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]"); } catch { return []; }
     }
@@ -151,7 +177,6 @@
     function loadSavedIds() {
       try { return JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY) || "[]"); } catch { return []; }
     }
-    function persistSavedIds() { localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify([...savedIds])); }
 
     function normalizeLiveItem(item, idx) {
       const t = (item.title || "").toLowerCase();
@@ -161,20 +186,12 @@
       else if (t.includes("updated") || t.includes("revised") || t.includes("extended")) badge = "UPDATED";
       let slug = item.slug || "";
       if (!slug && item.link) { try { slug = new URL(item.link).pathname; } catch { slug = ""; } }
-
-      return {
-        id: `live-${idx}`,
-        title: item.title,
-        category: cat,
-        badge,
-        link: item.link,
-        slug,
-        highlight: Boolean(item.highlight),
-        isLive: true
-      };
+      return { id: `live-${idx}`, title: item.title, category: cat, badge, link: item.link, slug, highlight: Boolean(item.highlight), isLive: true };
     }
 
-    function getAllPosts() { return [...customPosts, ...livePosts]; }
+    function getAllPosts() {
+      return [...customPosts, ...livePosts].filter((p) => !EXACT_SKIP.has((p.title || "").toLowerCase().trim()));
+    }
 
     function postHref(post) {
       if (post.slug) return `?post=${encodeURIComponent(post.slug)}`;
@@ -339,9 +356,7 @@
             <a href="/" class="text-xs bg-charcoal text-white hover:bg-gray-800 font-bold px-3 py-1.5 rounded">← Back to Home</a>
             <button id="copyPageLinkBtn" class="text-xs bg-emerald-700 text-white font-bold px-3 py-1.5 rounded">Copy Page Link</button>
           </div>
-          <div id="dedicatedPostContent" class="detail-rich text-sm">
-            <p class="text-gray-500 font-semibold py-10 text-center">Loading complete notification details...</p>
-          </div>
+          <div id="dedicatedPostContent" class="detail-rich text-sm min-h-[200px]"></div>
         </section>
       `;
       document.getElementById("copyPageLinkBtn").onclick = () => {
@@ -355,7 +370,7 @@
           document.title = `${d.title || "Notification"} — ExamNotify.xyz`;
           document.getElementById("dedicatedPostContent").innerHTML = d.contentHtml;
         } else {
-          document.getElementById("dedicatedPostContent").innerHTML = `<p class="text-amber-800 bg-amber-50 p-4 rounded border border-amber-200">Details load nahi ho paye. Kripya thodi der baad try karein.</p>`;
+          document.getElementById("dedicatedPostContent").innerHTML = `<p class="text-amber-800 bg-amber-50 p-4 rounded border border-amber-200">Details unavailable right now. Please try again shortly.</p>`;
         }
       } catch {
         document.getElementById("dedicatedPostContent").innerHTML = `<p class="text-red-700 bg-red-50 p-4 rounded border border-red-200">Network error while loading notification details.</p>`;
@@ -504,15 +519,17 @@
 
     async function loadLiveUpdates() {
       const pill = document.getElementById("liveStatusPill");
+      if (livePosts.length > 0) pill.textContent = `Live: ${livePosts.length}`;
       try {
         const res = await fetch(API_URL, { cache: "no-store" });
         const data = await res.json();
         livePosts = (Array.isArray(data) ? data : []).map(normalizeLiveItem);
-        pill.textContent = `Live: ${livePosts.length} Updates`;
+        saveCachedPosts(livePosts);
+        pill.textContent = `Live: ${livePosts.length}`;
+        render();
       } catch {
-        pill.textContent = "Live Feed Unavailable";
+        if (livePosts.length === 0) pill.textContent = "Offline";
       }
-      render();
     }
 
     if (window.location.pathname.replace(/\/+$/, "") === "/admin" || window.location.hash === "#admin") {
