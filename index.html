@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ExamNotify.xyz — Latest Govt Jobs, Results, Admit Card &amp; Answer Key</title>
+  <link rel="dns-prefetch" href="https://examnotify-sync.examnotify.workers.dev" />
+  <link rel="preconnect" href="https://examnotify-sync.examnotify.workers.dev" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,91 +21,170 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #f3f4f6; }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; }
-    .ticker-track { display: inline-flex; gap: 2.5rem; animation: marquee 32s linear infinite; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f3f4f6;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ticker-wrap { overflow: hidden; white-space: nowrap; min-width: 0; }
+    .ticker-track { display: inline-flex; gap: 2rem; animation: marquee 32s linear infinite; }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .cat-box { border: 2px solid #ab183d; background: #ffffff; }
-    .listing-link { color: #1d4ed8; text-decoration: underline; }
+
+    .cat-box { border: 2px solid #ab183d; background: #ffffff; min-width: 0; }
+    .listing-link {
+      color: #1d4ed8;
+      text-decoration: underline;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
     .listing-link:hover { color: #ab183d; }
+
     .toast-enter { animation: slideUp 0.2s ease-out; }
     @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .detail-rich h1, .detail-rich h2, .detail-rich h3, .detail-rich h4 { color: #ab183d; font-weight: 800; margin: 14px 0 6px; }
-    .detail-rich table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
-    .detail-rich th, .detail-rich td { border: 1px solid #cbd5e1; padding: 7px 9px; vertical-align: top; }
-    .detail-rich a { color: #1d4ed8; font-weight: 700; text-decoration: underline; }
-    .detail-rich ul, .detail-rich ol { padding-left: 20px; margin: 6px 0 12px; list-style: revert; }
-    .detail-rich img, .detail-rich .social-grid, .detail-rich .srapp-wrap { display: none !important; }
+    /* Responsive notification detail page */
+    .detail-rich {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .detail-rich h1, .detail-rich h2, .detail-rich h3, .detail-rich h4 {
+      color: #ab183d;
+      font-weight: 800;
+      margin: 14px 0 6px;
+      line-height: 1.3;
+    }
+    .detail-rich h1 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+    .detail-rich h2 { font-size: clamp(1rem, 2vw, 1.25rem); }
+    .detail-rich h3 { font-size: clamp(0.95rem, 1.8vw, 1.1rem); }
+    .detail-rich p { margin: 6px 0; line-height: 1.5; }
+    .detail-rich ul, .detail-rich ol { padding-left: 18px; margin: 6px 0 12px; list-style: revert; }
+    .detail-rich li { margin-bottom: 4px; line-height: 1.45; }
+    .detail-rich a { color: #1d4ed8; font-weight: 700; text-decoration: underline; word-break: break-word; }
+
+    /* Scrollable wrapper for wide scraped tables on mobile */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 16px;
+    }
+    .detail-rich table {
+      width: 100% !important;
+      height: auto !important;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+    .detail-rich th, .detail-rich td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      vertical-align: top;
+      width: auto !important;
+      height: auto !important;
+    }
+    .detail-rich td[colspan] { word-break: break-word; }
+
+    .detail-rich img,
+    .detail-rich .social-grid,
+    .detail-rich .srapp-wrap {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .detail-rich table { font-size: 12px; }
+      .detail-rich th, .detail-rich td { padding: 6px 7px; }
+    }
   </style>
 </head>
 <body class="text-gray-900 min-h-screen flex flex-col">
 
-  <!-- Header with Custom ExamNotify Logo -->
-  <header class="bg-crimson text-white py-4 px-3">
-    <div class="max-w-6xl mx-auto flex flex-col items-center justify-center text-center gap-1">
-      <a href="/" class="flex items-center gap-2.5">
-        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ExamNotify Logo">
+  <!-- Responsive Header -->
+  <header class="bg-crimson text-white py-3 sm:py-4 px-3 w-full">
+    <div class="max-w-7xl mx-auto flex flex-col items-center justify-center text-center gap-1">
+      <a href="/" class="flex items-center gap-2 sm:gap-2.5 max-w-full">
+        <svg class="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ExamNotify Logo">
           <rect width="48" height="48" rx="10" fill="#ffffff"/>
           <path d="M13 13H35V18H19V22H32V26.5H19V30H35V35H13V13Z" fill="#ab183d"/>
           <circle cx="36" cy="12" r="5" fill="#10b981"/>
         </svg>
-        <span class="text-3xl md:text-4xl font-extrabold tracking-tight">ExamNotify.xyz</span>
+        <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight truncate">ExamNotify.xyz</span>
       </a>
-      <p class="text-xs md:text-sm text-rose-100 font-medium">
+      <p class="text-[11px] sm:text-xs md:text-sm text-rose-100 font-medium leading-snug max-w-xl">
         Latest Govt Jobs, Results, Admit Card, Answer Key, Syllabus &amp; Admissions
       </p>
     </div>
   </header>
 
-  <nav class="bg-charcoal text-white sticky top-0 z-30 shadow">
-    <div class="max-w-6xl mx-auto px-3">
-      <div class="flex items-center justify-between md:justify-center h-12">
-        <span class="md:hidden text-sm font-bold text-rose-300">Menu</span>
-        <button id="mobileMenuBtn" class="md:hidden p-2 rounded hover:bg-gray-800" aria-label="Toggle Menu">
+  <!-- Responsive Sticky Nav -->
+  <nav class="bg-charcoal text-white sticky top-0 z-30 shadow w-full">
+    <div class="max-w-7xl mx-auto px-3">
+      <div class="flex items-center justify-between md:justify-center h-11 sm:h-12">
+        <span class="md:hidden text-xs sm:text-sm font-bold text-rose-300 tracking-wide">Menu</span>
+        <button id="mobileMenuBtn" class="md:hidden p-1.5 rounded hover:bg-gray-800 focus:outline-none" aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <div id="navLinks" class="hidden md:flex items-center flex-wrap gap-1 text-sm font-semibold"></div>
+        <div id="navLinks" class="hidden md:flex items-center justify-center flex-wrap gap-1 text-sm font-semibold"></div>
       </div>
-      <div id="mobileNavLinks" class="hidden md:hidden pb-3 space-y-1 text-sm font-semibold"></div>
+      <div id="mobileNavLinks" class="hidden md:hidden pb-3 pt-1 border-t border-gray-800 grid grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold"></div>
     </div>
   </nav>
 
-  <main class="max-w-6xl w-full mx-auto px-3 py-4 flex-1 space-y-4">
-    <section id="toolbarSection" class="bg-white rounded-lg border border-gray-300 p-3 shadow-sm flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
-      <input id="searchInput" type="text" placeholder="Search title, organization, exam..." class="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson" />
-      <select id="categoryFilter" class="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-crimson">
+  <!-- Main Container -->
+  <main class="max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-4 flex-1 space-y-3 sm:space-y-4">
+
+    <!-- Search & Status Bar -->
+    <section id="toolbarSection" class="bg-white rounded-lg border border-gray-300 p-2.5 sm:p-3 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-2 sm:gap-2.5 items-stretch lg:items-center">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search title, organization, exam..."
+        class="sm:col-span-2 lg:flex-1 min-w-0 border border-gray-300 rounded-md px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson"
+      />
+      <select id="categoryFilter" class="border border-gray-300 rounded-md px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-crimson">
         <option value="all">All Categories</option>
       </select>
-      <button id="clearSearchBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-semibold px-4 py-2 rounded-md transition">Clear</button>
-      <span id="liveStatusPill" class="text-xs font-bold px-3 py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap">Live</span>
+      <div class="flex gap-2">
+        <button id="clearSearchBtn" class="flex-1 lg:flex-none bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs sm:text-sm font-semibold px-4 py-2 rounded-md transition">Clear</button>
+        <span id="liveStatusPill" class="flex-1 lg:flex-none text-[11px] sm:text-xs font-bold px-3 py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap flex items-center justify-center">Live</span>
+      </div>
     </section>
 
-    <section id="tickerSection" class="bg-white border border-gray-300 rounded-md overflow-hidden flex items-center text-sm shadow-sm">
-      <span class="bg-red-600 text-white font-extrabold px-3 py-1.5 text-xs uppercase tracking-wider shrink-0">LATEST</span>
-      <div class="ticker-wrap flex-1 py-1.5 px-3">
+    <!-- Ticker -->
+    <section id="tickerSection" class="bg-white border border-gray-300 rounded-md overflow-hidden flex items-center text-xs sm:text-sm shadow-sm w-full">
+      <span class="bg-red-600 text-white font-extrabold px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs uppercase tracking-wider shrink-0">LATEST</span>
+      <div class="ticker-wrap flex-1 py-1.5 px-2.5 sm:px-3">
         <div id="tickerTrack" class="ticker-track"></div>
       </div>
     </section>
 
-    <div id="appView"></div>
+    <!-- Dynamic App View -->
+    <div id="appView" class="w-full min-w-0"></div>
 
-    <section class="bg-white border-2 border-gray-300 rounded-md p-4 text-xs md:text-sm text-gray-700 space-y-1.5">
-      <h3 class="font-bold text-crimson text-sm md:text-base">Disclaimer &amp; About ExamNotify.xyz</h3>
-      <p>
+    <!-- Disclaimer -->
+    <section class="bg-white border-2 border-gray-300 rounded-md p-3 sm:p-4 text-[11px] sm:text-xs md:text-sm text-gray-700 space-y-1">
+      <h3 class="font-bold text-crimson text-xs sm:text-sm md:text-base">Disclaimer &amp; About ExamNotify.xyz</h3>
+      <p class="leading-relaxed">
         ExamNotify.xyz provides timely recruitment, result, admit card, answer key, syllabus, certificate, and admission updates. Always verify dates, fees, eligibility, and official links directly on the respective official government portals before applying.
       </p>
     </section>
   </main>
 
-  <footer class="bg-charcoal text-gray-300 text-center text-xs py-4 px-3 mt-6">
+  <footer class="bg-charcoal text-gray-300 text-center text-[11px] sm:text-xs py-3.5 sm:py-4 px-3 mt-4 w-full">
     © <span id="yearNow"></span> ExamNotify.xyz — Indian Government Job &amp; Exam Portal
   </footer>
 
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 space-y-2 flex flex-col items-end pointer-events-none"></div>
 
   <script>
     const API_URL = "https://examnotify-sync.examnotify.workers.dev/api/updates";
@@ -116,7 +197,6 @@
 
     const HIGHLIGHT_COLORS = ["#868A08", "#0404B4", "#FB5E03", "#8C0101", "#FB0303", "#0B610B", "#FF00BF", "#0080FF"];
 
-    // Max 35 notifications per section on homepage; extra shown in View More
     const CATEGORIES = {
       job: { label: "Latest Jobs", homeLimit: 35 },
       result: { label: "Results", homeLimit: 35 },
@@ -155,7 +235,7 @@
     function showToast(msg, type = "success") {
       const colors = { success: "bg-emerald-700 text-white", info: "bg-slate-800 text-white", danger: "bg-red-700 text-white" };
       const el = document.createElement("div");
-      el.className = `toast-enter px-4 py-2.5 rounded-md shadow-lg text-sm font-semibold ${colors[type] || colors.info}`;
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-md shadow-lg text-xs sm:text-sm font-semibold ${colors[type] || colors.info}`;
       el.textContent = msg;
       document.getElementById("toastContainer").appendChild(el);
       setTimeout(() => el.remove(), 2600);
@@ -214,7 +294,7 @@
           (item.id === "home" && currentView === "home") ||
           (item.id === "saved" && currentView === "saved") ||
           (currentView === "category" && currentCategory === item.id);
-        const cls = `${mobile ? "block w-full text-left" : ""} px-3 py-2 rounded transition ${
+        const cls = `${mobile ? "block w-full text-center py-2" : "px-3 py-1.5"} rounded transition whitespace-nowrap ${
           active ? "bg-crimson text-white" : "hover:bg-gray-800 text-gray-100"
         }`;
         return `<button data-nav="${item.id}" class="${cls}">${escapeHtml(item.label)}</button>`;
@@ -240,21 +320,21 @@
     function badgeHtml(badge) {
       if (!badge) return "";
       const b = badge.toUpperCase();
-      if (b === "NEW") return `<span class="ml-1.5 inline-block bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>`;
-      if (b === "OUT") return `<span class="ml-1.5 inline-block bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">OUT</span>`;
-      if (b === "UPDATED") return `<span class="ml-1.5 inline-block bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">UPDATED</span>`;
+      if (b === "NEW") return `<span class="ml-1 inline-block bg-red-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded align-middle">NEW</span>`;
+      if (b === "OUT") return `<span class="ml-1 inline-block bg-emerald-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded align-middle">OUT</span>`;
+      if (b === "UPDATED") return `<span class="ml-1 inline-block bg-amber-500 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded align-middle">UPDATED</span>`;
       return "";
     }
 
     function renderListingItem(post) {
       const isSaved = savedIds.has(post.id);
       return `
-        <li class="py-1.5 border-b border-dashed border-gray-200 last:border-b-0 flex items-start gap-1.5 text-[13px] leading-snug">
-          <span class="text-crimson font-bold">•</span>
-          <div>
+        <li class="py-1.5 border-b border-dashed border-gray-200 last:border-b-0 flex items-start gap-1.5 text-[12.5px] sm:text-[13px] leading-snug">
+          <span class="text-crimson font-bold shrink-0">•</span>
+          <div class="min-w-0">
             <a href="${escapeHtml(postHref(post))}" target="_blank" rel="noopener noreferrer" class="listing-link text-left font-medium">${escapeHtml(post.title)}</a>
             ${badgeHtml(post.badge)}
-            ${isSaved ? `<span class="ml-1 inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-1.5 py-0.5 rounded">Saved</span>` : ""}
+            ${isSaved ? `<span class="ml-1 inline-block bg-blue-100 text-blue-800 text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded">Saved</span>` : ""}
           </div>
         </li>
       `;
@@ -274,12 +354,12 @@
       const meta = CATEGORIES[catKey];
       const slice = posts.slice(0, meta.homeLimit);
       return `
-        <div class="cat-box rounded overflow-hidden flex flex-col shadow-sm">
-          <div class="bg-crimson text-white text-center font-bold py-2 px-3 text-base">${escapeHtml(meta.label)}</div>
-          <ul class="px-3 py-2 flex-1">
+        <div class="cat-box rounded-md overflow-hidden flex flex-col shadow-sm">
+          <div class="bg-crimson text-white text-center font-bold py-2 px-3 text-sm sm:text-base">${escapeHtml(meta.label)}</div>
+          <ul class="px-2.5 sm:px-3 py-1.5 sm:py-2 flex-1">
             ${slice.length ? slice.map(renderListingItem).join("") : `<li class="text-gray-500 text-xs text-center py-6">No updates found.</li>`}
           </ul>
-          <div class="px-3 pb-3 text-right">
+          <div class="px-3 pb-2.5 sm:pb-3 pt-1 text-right border-t border-gray-100">
             <button data-view-more="${catKey}" class="text-xs font-bold text-crimson hover:underline">View More (${posts.length}) →</button>
           </div>
         </div>
@@ -294,9 +374,9 @@
 
       if (q || cat !== "all") {
         return `
-          <section class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
+          <section class="bg-white border-2 border-crimson rounded-md p-3 sm:p-4 shadow-sm">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-              <h2 class="text-lg font-bold text-crimson">Search Results (${filtered.length})</h2>
+              <h2 class="text-base sm:text-lg font-bold text-crimson">Search Results (${filtered.length})</h2>
               <button data-nav="home" class="text-xs bg-gray-200 hover:bg-gray-300 font-semibold px-3 py-1.5 rounded">Back to Home</button>
             </div>
             <ul>${filtered.length ? filtered.map(renderListingItem).join("") : `<li class="text-sm text-gray-500 py-8 text-center">No matching notifications found.</li>`}</ul>
@@ -307,7 +387,7 @@
       const tilesHtml = highlights.map((p, idx) => `
         <a href="${escapeHtml(postHref(p))}" target="_blank" rel="noopener noreferrer"
            style="background-color: ${HIGHLIGHT_COLORS[idx % HIGHLIGHT_COLORS.length]}"
-           class="text-white font-bold text-xs md:text-sm rounded-md px-2.5 py-4 min-h-[70px] flex items-center justify-center text-center shadow hover:opacity-95 transition leading-snug">
+           class="text-white font-bold text-[11px] sm:text-xs md:text-sm rounded-md px-2 sm:px-3 py-3 sm:py-4 min-h-[60px] sm:min-h-[72px] flex items-center justify-center text-center shadow hover:opacity-95 transition leading-snug break-words">
           ${escapeHtml(p.title)}
         </a>
       `).join("");
@@ -315,18 +395,18 @@
       const byCat = (k) => filtered.filter((p) => p.category === k);
 
       return `
-        <section class="grid grid-cols-2 md:grid-cols-4 gap-2.5">${tilesHtml}</section>
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">${tilesHtml}</section>
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4">
           ${renderCategoryBox("result", byCat("result"))}
           ${renderCategoryBox("admit", byCat("admit"))}
           ${renderCategoryBox("job", byCat("job"))}
         </section>
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4">
           ${renderCategoryBox("answer", byCat("answer"))}
           ${renderCategoryBox("syllabus", byCat("syllabus"))}
           ${renderCategoryBox("admission", byCat("admission"))}
         </section>
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4">
           ${renderCategoryBox("certificate", byCat("certificate"))}
           ${renderCategoryBox("outsourcing", byCat("outsourcing"))}
           ${renderCategoryBox("important", byCat("important"))}
@@ -336,9 +416,9 @@
 
     function renderListView(title, posts) {
       return `
-        <section class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
-          <div class="flex items-center justify-between flex-wrap gap-2 mb-3 border-b pb-2">
-            <h2 class="text-lg font-extrabold text-crimson">${escapeHtml(title)} <span class="text-gray-500 text-sm font-semibold">(${posts.length} records)</span></h2>
+        <section class="bg-white border-2 border-crimson rounded-md p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2 border-b">
+            <h2 class="text-base sm:text-lg font-extrabold text-crimson">${escapeHtml(title)} <span class="text-gray-500 text-xs sm:text-sm font-semibold">(${posts.length} records)</span></h2>
             <button data-nav="home" class="text-xs bg-charcoal text-white hover:bg-gray-800 font-semibold px-3 py-1.5 rounded">← Back to Home</button>
           </div>
           <ul>${posts.length ? posts.map(renderListingItem).join("") : `<li class="text-sm text-gray-500 py-8 text-center">No records available in this view.</li>`}</ul>
@@ -346,17 +426,27 @@
       `;
     }
 
+    function makeTablesResponsive(container) {
+      container.querySelectorAll("table").forEach((tbl) => {
+        if (tbl.parentElement && tbl.parentElement.classList.contains("table-scroll")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll";
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+    }
+
     async function renderDedicatedPostPage(slug) {
       document.getElementById("toolbarSection").style.display = "none";
       document.getElementById("tickerSection").style.display = "none";
       const view = document.getElementById("appView");
       view.innerHTML = `
-        <section class="bg-white border-2 border-crimson rounded-md p-5 shadow-sm">
-          <div class="flex items-center justify-between flex-wrap gap-2 mb-4 pb-2 border-b">
+        <section class="bg-white border-2 border-crimson rounded-md p-3 sm:p-5 shadow-sm w-full overflow-hidden">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3 sm:mb-4 pb-2 border-b">
             <a href="/" class="text-xs bg-charcoal text-white hover:bg-gray-800 font-bold px-3 py-1.5 rounded">← Back to Home</a>
-            <button id="copyPageLinkBtn" class="text-xs bg-emerald-700 text-white font-bold px-3 py-1.5 rounded">Copy Page Link</button>
+            <button id="copyPageLinkBtn" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded">Copy Page Link</button>
           </div>
-          <div id="dedicatedPostContent" class="detail-rich text-sm min-h-[200px]"></div>
+          <div id="dedicatedPostContent" class="detail-rich text-xs sm:text-sm min-h-[160px]"></div>
         </section>
       `;
       document.getElementById("copyPageLinkBtn").onclick = () => {
@@ -366,11 +456,13 @@
       try {
         const res = await fetch(`${DETAIL_API_URL}?slug=${encodeURIComponent(slug)}`);
         const d = await res.json();
+        const box = document.getElementById("dedicatedPostContent");
         if (d.ok && d.contentHtml) {
           document.title = `${d.title || "Notification"} — ExamNotify.xyz`;
-          document.getElementById("dedicatedPostContent").innerHTML = d.contentHtml;
+          box.innerHTML = d.contentHtml;
+          makeTablesResponsive(box);
         } else {
-          document.getElementById("dedicatedPostContent").innerHTML = `<p class="text-amber-800 bg-amber-50 p-4 rounded border border-amber-200">Details unavailable right now. Please try again shortly.</p>`;
+          box.innerHTML = `<p class="text-amber-800 bg-amber-50 p-4 rounded border border-amber-200">Details unavailable right now. Please try again shortly.</p>`;
         }
       } catch {
         document.getElementById("dedicatedPostContent").innerHTML = `<p class="text-red-700 bg-red-50 p-4 rounded border border-red-200">Network error while loading notification details.</p>`;
@@ -381,15 +473,15 @@
       const e = editingId ? customPosts.find((p) => p.id === editingId) : null;
       return `
         <section class="space-y-4">
-          <div class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
+          <div class="bg-white border-2 border-crimson rounded-md p-3 sm:p-4 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h2 class="text-lg font-extrabold text-crimson">${e ? "Edit Post" : "Admin Panel — Add New Notification"}</h2>
+              <h2 class="text-base sm:text-lg font-extrabold text-crimson">${e ? "Edit Post" : "Admin Panel — Add New Notification"}</h2>
               <div class="flex flex-wrap gap-2">
                 <button id="adminLogoutBtn" class="bg-charcoal hover:bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded">Logout</button>
                 <a href="/" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-3 py-1.5 rounded">Back to Home</a>
               </div>
             </div>
-            <form id="adminForm" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <form id="adminForm" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 text-xs sm:text-sm">
               <input required name="title" value="${escapeHtml(e?.title || "")}" placeholder="Post / Exam Title *" class="border rounded px-3 py-2 md:col-span-2" />
               <select name="category" class="border rounded px-3 py-2 bg-white">
                 ${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}" ${e?.category === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
@@ -404,9 +496,9 @@
               </div>
             </form>
           </div>
-          <div class="bg-white border border-gray-300 rounded-md p-4 shadow-sm overflow-x-auto">
-            <h3 class="font-bold text-gray-800 mb-2">Custom Posts (${customPosts.length})</h3>
-            <table class="w-full text-left text-xs border-collapse">
+          <div class="bg-white border border-gray-300 rounded-md p-3 sm:p-4 shadow-sm overflow-x-auto">
+            <h3 class="font-bold text-gray-800 mb-2 text-sm">Custom Posts (${customPosts.length})</h3>
+            <table class="w-full min-w-[420px] text-left text-xs border-collapse">
               <thead><tr class="bg-gray-100 border-b"><th class="p-2">Title</th><th class="p-2">Category</th><th class="p-2 text-right">Actions</th></tr></thead>
               <tbody>
                 ${customPosts.length ? customPosts.map((p) => `
@@ -438,8 +530,8 @@
       else if (currentView === "admin") {
         if (!adminUnlocked) {
           view.innerHTML = `
-            <section class="max-w-md mx-auto bg-white border-2 border-crimson rounded-md p-6 shadow-sm mt-8">
-              <h2 class="text-xl font-extrabold text-crimson text-center mb-1">Admin Login</h2>
+            <section class="max-w-md mx-auto bg-white border-2 border-crimson rounded-md p-5 sm:p-6 shadow-sm mt-6 sm:mt-8">
+              <h2 class="text-lg sm:text-xl font-extrabold text-crimson text-center mb-1">Admin Login</h2>
               <p class="text-xs text-gray-500 text-center mb-4">Authorized access only</p>
               <form id="adminLoginForm" class="space-y-3">
                 <input id="adminPassInput" type="password" required placeholder="Enter admin password" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson" />
