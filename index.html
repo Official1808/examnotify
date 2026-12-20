@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamNotify — Latest Jobs, Admit Card, Results & Answer Key</title>
+  <meta name="description" content="ExamNotify (examnotify.xyz): Latest government exam notifications, online forms, admit cards, results, answer keys, and syllabus updates." />
+  <style>
+    :root {
+      --primary: #8b1e24;       /* Deep Crimson (familiar yet distinct) */
+      --primary-dark: #681318;
+      --blue: #1e3a8a;
+      --green: #14532d;
+      --purple: #581c87;
+      --amber: #92400e;
+      --teal: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --link: #0b3d91;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 20px 16px 16px;
+    }
+    .top-header h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .top-header p {
+      font-size: 13px;
+      color: #f8fafc;
+      opacity: 0.9;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Navbar */
+    nav {
+      background: #0f172a;
+      border-bottom: 2px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 16px;
+      transition: background 0.15s;
+    }
+    nav a:hover { background: var(--primary); }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    /* Marquee-style update strip */
+    .alert-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .alert-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .alert-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Search */
+    .search-wrap {
+      margin-bottom: 16px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 30, 36, 0.1);
+    }
+
+    /* Top 8 Highlight Boxes */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .h-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .h-box:hover { transform: translateY(-2px); opacity: 0.94; }
+    .c1 { background: #991b1b; }
+    .c2 { background: #1e3a8a; }
+    .c3 { background: #166534; }
+    .c4 { background: #9a3412; }
+    .c5 { background: #6b21a8; }
+    .c6 { background: #0f766e; }
+    .c7 { background: #be123c; }
+    .c8 { background: #1e293b; }
+
+    /* 3-Column Section Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .box-head {
+      color: #fff;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px 12px;
+      letter-spacing: 0.2px;
+    }
+    .head-jobs { background: var(--primary); }
+    .head-admit { background: var(--blue); }
+    .head-result { background: var(--green); }
+    .head-answer { background: var(--amber); }
+    .head-syllabus { background: var(--purple); }
+    .head-admission { background: var(--teal); }
+
+    .box-list {
+      list-style: none;
+      padding: 10px 14px;
+      flex: 1;
+    }
+    .box-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13.5px;
+    }
+    .box-list li:last-child { border-bottom: none; }
+    .box-list a {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .box-list a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .tag-new {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .box-foot {
+      padding: 8px 14px 12px;
+      text-align: right;
+      border-top: 1px solid #f1f5f9;
+    }
+    .view-more {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: #e2e8f0;
+      padding: 5px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .view-more:hover { background: #cbd5e1; }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+    footer a { color: #f8fafc; text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+    .disclaimer {
+      max-width: 820px;
+      margin: 10px auto 0;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .highlight-grid { grid-template-columns: repeat(2, 1fr); }
+      .sections-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .top-header h1 { font-size: 25px; }
+      nav a { padding: 9px 10px; font-size: 12px; }
+      .h-box { font-size: 13px; min-height: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <h1>ExamNotify</h1>
+    <p>WWW.EXAMNOTIFY.XYZ — Latest Jobs • Admit Card • Results • Answer Key</p>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#">Home</a>
+      <a href="#latest-jobs">Latest Jobs</a>
+      <a href="#admit-card">Admit Card</a>
+      <a href="#results">Results</a>
+      <a href="#answer-key">Answer Key</a>
+      <a href="#syllabus">Syllabus</a>
+      <a href="#admission">Admission</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="alert-strip">
+      <span class="alert-badge">Live</span>
+      <span class="alert-text" id="tickerText">Welcome to ExamNotify — Fresh exam notifications, admit cards & results auto-updated regularly.</span>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search any exam, form, admit card or result (e.g. SSC, Railway, UP Police, GATE)..."
+        oninput="renderAll()"
+      />
+    </div>
+
+    <!-- Top 8 Trending Highlight Boxes -->
+    <div class="highlight-grid" id="highlightGrid"></div>
+
+    <!-- Main 3-Column Grid -->
+    <div class="sections-grid">
+      <section class="box" id="results">
+        <div class="box-head head-result">Result</div>
+        <ul class="box-list" id="list-result"></ul>
+        <div class="box-foot"><a href="#results" class="view-more">View More</a></div>
+      </section>
+
+      <section class="box" id="admit-card">
+        <div class="box-head head-admit">Admit Card</div>
+        <ul class="box-list" id="list-admit"></ul>
+        <div class="box-foot"><a href="#admit-card" class="view-more">View More</a></div>
+      </section>
+
+      <section class="box" id="latest-jobs">
+        <div class="box-head head-jobs">Latest Jobs</div>
+        <ul class="box-list" id="list-job"></ul>
+        <div class="box-foot"><a href="#latest-jobs" class="view-more">View More</a></div>
+      </section>
+    </div>
+
+    <!-- Lower 3-Column Grid -->
+    <div class="sections-grid">
+      <section class="box" id="answer-key">
+        <div class="box-head head-answer">Answer Key</div>
+        <ul class="box-list" id="list-answer"></ul>
+        <div class="box-foot"><a href="#answer-key" class="view-more">View More</a></div>
+      </section>
+
+      <section class="box" id="syllabus">
+        <div class="box-head head-syllabus">Syllabus</div>
+        <ul class="box-list" id="list-syllabus"></ul>
+        <div class="box-foot"><a href="#syllabus" class="view-more">View More</a></div>
+      </section>
+
+      <section class="box" id="admission">
+        <div class="box-head head-admission">Admission</div>
+        <ul class="box-list" id="list-admission"></ul>
+        <div class="box-foot"><a href="#admission" class="view-more">View More</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <a href="#">Home</a> |
+      <a href="#latest-jobs">Jobs</a> |
+      <a href="#admit-card">Admit Card</a> |
+      <a href="#results">Results</a>
+    </div>
+    <p class="disclaimer">
+      © 2026 ExamNotify (examnotify.xyz). Always verify final dates, fees, and eligibility on the official recruiting board website before applying.
+    </p>
+  </footer>
+
+  <script>
+    // Step 2 mein hum yahan apna Cloudflare Worker API URL daalenge
+    const API_URL = "";
+
+    // Temporary demo data (jab tak Step 2 Auto-Sync connect nahi hota)
+    let updates = [
+      { title: "SSC CGL Online Form 2026", category: "job", link: "#", isNew: true, highlight: true },
+      { title: "RRB NTPC Admit Card 2026", category: "admit", link: "#", isNew: true, highlight: true },
+      { title: "IBPS PO Prelims Result 2026", category: "result", link: "#", isNew: true, highlight: true },
+      { title: "UP Police Constable Form 2026", category: "job", link: "#", isNew: true, highlight: true },
+      { title: "GATE 2027 Registration Update", category: "admission", link: "#", isNew: false, highlight: true },
+      { title: "CTET Answer Key 2026", category: "answer", link: "#", isNew: true, highlight: true },
+      { title: "UPSC CSE Mains Syllabus PDF", category: "syllabus", link: "#", isNew: false, highlight: true },
+      { title: "SSC GD Constable Result 2026", category: "result", link: "#", isNew: false, highlight: true },
+      { title: "Indian Navy Agniveer Online Form", category: "job", link: "#", isNew: true },
+      { title: "SSC CHSL Exam City / Admit Card", category: "admit", link: "#", isNew: false },
+      { title: "Railway Group D Answer Key", category: "answer", link: "#", isNew: false },
+      { title: "JEE Main 2027 Session 1 Syllabus", category: "syllabus", link: "#", isNew: true },
+      { title: "NTA CUET UG Admission Form", category: "admission", link: "#", isNew: true }
+    ];
+
+    function renderHighlights(q) {
+      const box = document.getElementById("highlightGrid");
+      const items = updates.filter(u => u.highlight && (!q || u.title.toLowerCase().includes(q))).slice(0, 8);
+      box.innerHTML = items.map((item, i) => `
+        <a href="${item.link}" target="_blank" rel="noopener" class="h-box c${(i % 8) + 1}">
+          ${item.title}
+        </a>
+      `).join("");
+    }
+
+    function renderList(cat, q) {
+      const ul = document.getElementById("list-" + cat);
+      if (!ul) return;
+      const items = updates.filter(u => u.category === cat && (!q || u.title.toLowerCase().includes(q))).slice(0, 15);
+      ul.innerHTML = items.length
+        ? items.map(u => `
+            <li>
+              <a href="${u.link}" target="_blank" rel="noopener">${u.title}</a>
+              ${u.isNew ? '<span class="tag-new">NEW</span>' : ''}
+            </li>
+          `).join("")
+        : '<li style="color:#64748b;">No updates found.</li>';
+    }
+
+    function renderAll() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      renderHighlights(q);
+      ["result", "admit", "job", "answer", "syllabus", "admission"].forEach(cat => renderList(cat, q));
+    }
+
+    async function loadLiveUpdates() {
+      if (!API_URL) return;
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          updates = data;
+          renderAll();
+        }
+      } catch (err) {
+        console.error("Sync load error:", err);
+      }
+    }
+
+    renderAll();
+    loadLiveUpdates();
+  </script>
+</body>
+</html>
