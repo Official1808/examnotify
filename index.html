@@ -3,436 +3,579 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExamNotify — Latest Jobs, Admit Card, Results & Answer Key</title>
-  <meta name="description" content="ExamNotify (examnotify.xyz): Latest government exam notifications, online forms, admit cards, results, answer keys, and syllabus updates." />
+  <title>ExamNotify — Sarkari Result, Latest Jobs, Admit Card &amp; Answer Key</title>
   <style>
     :root {
-      --primary: #8b1e24;       /* Deep Crimson (familiar yet distinct) */
-      --primary-dark: #681318;
-      --blue: #1e3a8a;
-      --green: #14532d;
-      --purple: #581c87;
-      --amber: #92400e;
-      --teal: #115e59;
-      --bg: #f8fafc;
+      --primary: #ab183d;
+      --primary-dark: #87112f;
+      --navy: #102a43;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --link: #0b3d91;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #d9e2ec;
+      --accent-green: #0f766e;
+      --accent-blue: #1d4ed8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     /* Header */
-    .top-header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    .header {
+      background: var(--primary);
       color: #fff;
       text-align: center;
-      padding: 20px 16px 16px;
+      padding: 18px 14px;
     }
-    .top-header h1 {
-      font-size: 32px;
-      font-weight: 900;
+    .header h1 {
+      font-size: 2rem;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
+      font-weight: 800;
     }
-    .top-header p {
-      font-size: 13px;
-      color: #f8fafc;
-      opacity: 0.9;
-      margin-top: 4px;
-      font-weight: 500;
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      margin-top: 2px;
     }
 
-    /* Navbar */
-    nav {
-      background: #0f172a;
-      border-bottom: 2px solid var(--primary);
+    /* Navigation */
+    .nav {
+      background: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
-    .nav-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    nav a {
-      color: #f1f5f9;
-      text-decoration: none;
-      font-size: 13px;
+    .nav button {
+      background: transparent;
+      border: none;
+      color: #f0f4f8;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 11px 16px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
       transition: background 0.15s;
     }
-    nav a:hover { background: var(--primary); }
-
-    /* Container */
-    .container {
-      max-width: 1140px;
-      margin: 18px auto 40px;
-      padding: 0 14px;
-    }
-
-    /* Marquee-style update strip */
-    .alert-strip {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-    .alert-badge {
+    .nav button:hover,
+    .nav button.active {
       background: var(--primary);
       color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      text-transform: uppercase;
-    }
-    .alert-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 600;
-      color: var(--text);
     }
 
-    /* Search */
-    .search-wrap {
-      margin-bottom: 16px;
+    .container {
+      max-width: 1120px;
+      margin: 16px auto 40px;
+      padding: 0 12px;
     }
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border);
+
+    /* Search + Status Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 0.95rem;
       outline: none;
-      background: #fff;
     }
-    .search-input:focus {
+    .search-box:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(139, 30, 36, 0.1);
+    }
+    .status-pill {
+      font-size: 0.82rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      background: #e6fffa;
+      border: 1px solid #99f6e4;
+      padding: 6px 10px;
+      border-radius: 999px;
     }
 
-    /* Top 8 Highlight Boxes */
-    .highlight-grid {
+    /* Top Highlight Boxes */
+    .highlights-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .h-box {
+    .hl-card {
+      background: linear-gradient(135deg, #ab183d, #7f102c);
+      color: #fff;
+      padding: 13px 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       min-height: 68px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      line-height: 1.25;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .h-box:hover { transform: translateY(-2px); opacity: 0.94; }
-    .c1 { background: #991b1b; }
-    .c2 { background: #1e3a8a; }
-    .c3 { background: #166534; }
-    .c4 { background: #9a3412; }
-    .c5 { background: #6b21a8; }
-    .c6 { background: #0f766e; }
-    .c7 { background: #be123c; }
-    .c8 { background: #1e293b; }
+    .hl-card:nth-child(2) { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); }
+    .hl-card:nth-child(3) { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .hl-card:nth-child(4) { background: linear-gradient(135deg, #b45309, #92400e); }
+    .hl-card:nth-child(5) { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+    .hl-card:nth-child(6) { background: linear-gradient(135deg, #be123c, #881337); }
+    .hl-card:nth-child(7) { background: linear-gradient(135deg, #047857, #065f46); }
+    .hl-card:nth-child(8) { background: linear-gradient(135deg, #334e68, #102a43); }
+    .hl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
 
-    /* 3-Column Section Grid */
+    /* Main Columns */
     .sections-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 14px;
     }
-    .box {
+    .section-card {
       background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .box-head {
+    .section-header {
+      background: var(--primary);
       color: #fff;
       text-align: center;
-      font-size: 17px;
-      font-weight: 700;
       padding: 10px 12px;
-      letter-spacing: 0.2px;
+      font-size: 1.05rem;
+      font-weight: 700;
     }
-    .head-jobs { background: var(--primary); }
-    .head-admit { background: var(--blue); }
-    .head-result { background: var(--green); }
-    .head-answer { background: var(--amber); }
-    .head-syllabus { background: var(--purple); }
-    .head-admission { background: var(--teal); }
-
-    .box-list {
+    .section-list {
       list-style: none;
-      padding: 10px 14px;
+      padding: 10px 12px;
       flex: 1;
     }
-    .box-list li {
-      padding: 8px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 13.5px;
+    .section-list li {
+      border-bottom: 1px dashed var(--border);
+      padding: 8px 2px;
     }
-    .box-list li:last-child { border-bottom: none; }
-    .box-list a {
-      color: var(--link);
-      text-decoration: none;
+    .section-list li:last-child {
+      border-bottom: none;
+    }
+    .item-btn {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      font-size: 0.9rem;
       font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      line-height: 1.4;
+      padding: 0;
     }
-    .box-list a:hover {
+    .item-btn:hover {
       color: var(--primary);
       text-decoration: underline;
     }
-    .tag-new {
+    .badge-new {
       display: inline-block;
-      background: #dc2626;
+      background: #ef4444;
       color: #fff;
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 0.65rem;
+      font-weight: 800;
       padding: 1px 5px;
-      border-radius: 3px;
+      border-radius: 4px;
       margin-left: 5px;
       vertical-align: middle;
     }
-    .box-foot {
-      padding: 8px 14px 12px;
-      text-align: right;
-      border-top: 1px solid #f1f5f9;
-    }
-    .view-more {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      background: #e2e8f0;
-      padding: 5px 12px;
-      border-radius: 4px;
-      text-decoration: none;
-    }
-    .view-more:hover { background: #cbd5e1; }
-
-    /* Footer */
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.88rem;
       text-align: center;
-      padding: 20px 16px;
-      font-size: 13px;
-      margin-top: 30px;
-    }
-    footer a { color: #f8fafc; text-decoration: none; margin: 0 8px; }
-    footer a:hover { text-decoration: underline; }
-    .disclaimer {
-      max-width: 820px;
-      margin: 10px auto 0;
-      font-size: 11.5px;
-      color: #94a3b8;
+      padding: 18px 8px;
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .highlight-grid { grid-template-columns: repeat(2, 1fr); }
-      .sections-grid { grid-template-columns: 1fr; }
+    /* Full Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 67, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
     }
-    @media (max-width: 480px) {
-      .top-header h1 { font-size: 25px; }
-      nav a { padding: 9px 10px; font-size: 12px; }
-      .h-box { font-size: 13px; min-height: 58px; }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--primary);
+    }
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+    }
+    .modal-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      font-size: 1.3rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .modal-body {
+      padding: 18px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .meta-tag {
+      background: #f0f4f8;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.92rem;
+    }
+    .detail-table th,
+    .detail-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+    .detail-table th {
+      background: #f8fafc;
+      color: var(--navy);
+      width: 36%;
+    }
+    .notice-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #78350f;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: #e2e8f0;
+      color: var(--navy);
+      border: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 18px 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+      .sections-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .sections-grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 1.6rem; }
     }
   </style>
 </head>
 <body>
-  <header class="top-header">
-    <h1>ExamNotify</h1>
-    <p>WWW.EXAMNOTIFY.XYZ — Latest Jobs • Admit Card • Results • Answer Key</p>
+
+  <header class="header">
+    <h1>ExamNotify.xyz</h1>
+    <p>Sarkari Result, Latest Govt Jobs, Admit Card, Answer Key &amp; Admissions</p>
   </header>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#">Home</a>
-      <a href="#latest-jobs">Latest Jobs</a>
-      <a href="#admit-card">Admit Card</a>
-      <a href="#results">Results</a>
-      <a href="#answer-key">Answer Key</a>
-      <a href="#syllabus">Syllabus</a>
-      <a href="#admission">Admission</a>
-    </div>
+  <nav class="nav" id="navBar">
+    <button class="active" data-filter="all">Home</button>
+    <button data-filter="result">Result</button>
+    <button data-filter="admit">Admit Card</button>
+    <button data-filter="job">Latest Jobs</button>
+    <button data-filter="answer">Answer Key</button>
+    <button data-filter="syllabus">Syllabus</button>
+    <button data-filter="admission">Admission</button>
   </nav>
 
   <main class="container">
-    <div class="alert-strip">
-      <span class="alert-badge">Live</span>
-      <span class="alert-text" id="tickerText">Welcome to ExamNotify — Fresh exam notifications, admit cards & results auto-updated regularly.</span>
-    </div>
-
-    <div class="search-wrap">
+    <div class="toolbar">
       <input
         type="text"
         id="searchInput"
-        class="search-input"
-        placeholder="Search any exam, form, admit card or result (e.g. SSC, Railway, UP Police, GATE)..."
-        oninput="renderAll()"
+        class="search-box"
+        placeholder="Search exam name (e.g. RRB, SSC, UP Police, CTET, IBPS)..."
       />
+      <div class="status-pill" id="statusPill">Loading live updates...</div>
     </div>
 
-    <!-- Top 8 Trending Highlight Boxes -->
-    <div class="highlight-grid" id="highlightGrid"></div>
-
-    <!-- Main 3-Column Grid -->
-    <div class="sections-grid">
-      <section class="box" id="results">
-        <div class="box-head head-result">Result</div>
-        <ul class="box-list" id="list-result"></ul>
-        <div class="box-foot"><a href="#results" class="view-more">View More</a></div>
-      </section>
-
-      <section class="box" id="admit-card">
-        <div class="box-head head-admit">Admit Card</div>
-        <ul class="box-list" id="list-admit"></ul>
-        <div class="box-foot"><a href="#admit-card" class="view-more">View More</a></div>
-      </section>
-
-      <section class="box" id="latest-jobs">
-        <div class="box-head head-jobs">Latest Jobs</div>
-        <ul class="box-list" id="list-job"></ul>
-        <div class="box-foot"><a href="#latest-jobs" class="view-more">View More</a></div>
-      </section>
-    </div>
-
-    <!-- Lower 3-Column Grid -->
-    <div class="sections-grid">
-      <section class="box" id="answer-key">
-        <div class="box-head head-answer">Answer Key</div>
-        <ul class="box-list" id="list-answer"></ul>
-        <div class="box-foot"><a href="#answer-key" class="view-more">View More</a></div>
-      </section>
-
-      <section class="box" id="syllabus">
-        <div class="box-head head-syllabus">Syllabus</div>
-        <ul class="box-list" id="list-syllabus"></ul>
-        <div class="box-foot"><a href="#syllabus" class="view-more">View More</a></div>
-      </section>
-
-      <section class="box" id="admission">
-        <div class="box-head head-admission">Admission</div>
-        <ul class="box-list" id="list-admission"></ul>
-        <div class="box-foot"><a href="#admission" class="view-more">View More</a></div>
-      </section>
-    </div>
+    <div class="highlights-grid" id="highlightsGrid"></div>
+    <div class="sections-grid" id="sectionsGrid"></div>
   </main>
 
-  <footer>
-    <div>
-      <a href="#">Home</a> |
-      <a href="#latest-jobs">Jobs</a> |
-      <a href="#admit-card">Admit Card</a> |
-      <a href="#results">Results</a>
+  <!-- Full Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Notification Details</h2>
+        <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
-    <p class="disclaimer">
-      © 2026 ExamNotify (examnotify.xyz). Always verify final dates, fees, and eligibility on the official recruiting board website before applying.
-    </p>
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> ExamNotify.xyz — Automated Government Exam &amp; Job Updates.
   </footer>
 
   <script>
-    // Step 2 mein hum yahan apna Cloudflare Worker API URL daalenge
-    const API_URL = "";
+    const API_URL = "https://examnotify-sync.examnotify.workers.dev/api/updates";
 
-    // Temporary demo data (jab tak Step 2 Auto-Sync connect nahi hota)
-    let updates = [
-      { title: "SSC CGL Online Form 2026", category: "job", link: "#", isNew: true, highlight: true },
-      { title: "RRB NTPC Admit Card 2026", category: "admit", link: "#", isNew: true, highlight: true },
-      { title: "IBPS PO Prelims Result 2026", category: "result", link: "#", isNew: true, highlight: true },
-      { title: "UP Police Constable Form 2026", category: "job", link: "#", isNew: true, highlight: true },
-      { title: "GATE 2027 Registration Update", category: "admission", link: "#", isNew: false, highlight: true },
-      { title: "CTET Answer Key 2026", category: "answer", link: "#", isNew: true, highlight: true },
-      { title: "UPSC CSE Mains Syllabus PDF", category: "syllabus", link: "#", isNew: false, highlight: true },
-      { title: "SSC GD Constable Result 2026", category: "result", link: "#", isNew: false, highlight: true },
-      { title: "Indian Navy Agniveer Online Form", category: "job", link: "#", isNew: true },
-      { title: "SSC CHSL Exam City / Admit Card", category: "admit", link: "#", isNew: false },
-      { title: "Railway Group D Answer Key", category: "answer", link: "#", isNew: false },
-      { title: "JEE Main 2027 Session 1 Syllabus", category: "syllabus", link: "#", isNew: true },
-      { title: "NTA CUET UG Admission Form", category: "admission", link: "#", isNew: true }
-    ];
+    const CATEGORY_META = {
+      result: { title: "Results", actionLabel: "Check Result / Full Details", status: "Result Out / Merit Updated" },
+      admit: { title: "Admit Card", actionLabel: "Download Admit Card / Details", status: "Admit Card / Exam City Live" },
+      job: { title: "Latest Jobs", actionLabel: "View Full Notification & Apply", status: "Recruitment Update" },
+      answer: { title: "Answer Key", actionLabel: "Download Answer Key / Details", status: "Answer Key Available" },
+      syllabus: { title: "Syllabus", actionLabel: "View Syllabus / Exam Pattern", status: "Syllabus & Pattern" },
+      admission: { title: "Admission", actionLabel: "View Admission / Counselling Details", status: "Admission / Counselling" }
+    };
 
-    function renderHighlights(q) {
-      const box = document.getElementById("highlightGrid");
-      const items = updates.filter(u => u.highlight && (!q || u.title.toLowerCase().includes(q))).slice(0, 8);
-      box.innerHTML = items.map((item, i) => `
-        <a href="${item.link}" target="_blank" rel="noopener" class="h-box c${(i % 8) + 1}">
-          ${item.title}
-        </a>
-      `).join("");
-    }
+    const SKIP_WORDS = ["sarkariresult tools", "meditation"];
+    let allItems = [];
+    let currentFilter = "all";
 
-    function renderList(cat, q) {
-      const ul = document.getElementById("list-" + cat);
-      if (!ul) return;
-      const items = updates.filter(u => u.category === cat && (!q || u.title.toLowerCase().includes(q))).slice(0, 15);
-      ul.innerHTML = items.length
-        ? items.map(u => `
-            <li>
-              <a href="${u.link}" target="_blank" rel="noopener">${u.title}</a>
-              ${u.isNew ? '<span class="tag-new">NEW</span>' : ''}
-            </li>
-          `).join("")
-        : '<li style="color:#64748b;">No updates found.</li>';
-    }
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    function renderAll() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      renderHighlights(q);
-      ["result", "admit", "job", "answer", "syllabus", "admission"].forEach(cat => renderList(cat, q));
-    }
-
-    async function loadLiveUpdates() {
-      if (!API_URL) return;
-      try {
-        const res = await fetch(API_URL);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          updates = data;
-          renderAll();
-        }
-      } catch (err) {
-        console.error("Sync load error:", err);
+    function extractOrganization(title) {
+      const patterns = [
+        "Railway RRB", "RRB", "SSC", "UPSC", "UPSSSC", "UPPSC", "IBPS",
+        "Indian Airforce", "Indian Coast Guard", "RSSB", "RPSC", "BPSC",
+        "Bihar BSSC", "Bihar Board", "Bihar BSEB", "HSSC", "Haryana",
+        "UKPSC", "ISRO", "Supreme Court", "Allahabad High Court", "UP Police",
+        "UPESSC", "UPTET", "CTET", "CLAT", "IIT GATE", "KVS NVS", "HPPSC", "NCL", "BHEL", "NFL"
+      ];
+      for (const p of patterns) {
+        if (title.toLowerCase().includes(p.toLowerCase())) return p;
       }
+      return title.split(" ").slice(0, 2).join(" ");
     }
 
-    renderAll();
-    loadLiveUpdates();
-  </script>
-</body>
-</html>
+    function extractYear(title) {
+      const m = title.match(/20\d{2}/);
+      return m ? m[0] : "2026–2027";
+    }
+
+    function cleanItems(raw) {
+      const seen = new Set();
+      return raw.filter((item) => {
+        if (!item || !item.title || !item.link) return false;
+        const t = item.title.toLowerCase();
+        if (SKIP_WORDS.some((w) => t.includes(w))) return false;
+        if (seen.has(item.link)) return false;
+        seen.add(item.link);
+        return true;
+      });
+    }
+
+    function openDetail(item) {
+      const meta = CATEGORY_META[item.category] || CATEGORY_META.job;
+      const org = extractOrganization(item.title);
+      const year = extractYear(item.title);
+
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="meta-row">
+          <span class="meta-tag">${meta.title}</span>
+          <span class="meta-tag">Board: ${org}</span>
+          <span class="meta-tag">Year: ${year}</span>
+        </div>
+
+        <table class="detail-table">
+          <tr>
+            <th>Post / Exam Name</th>
+            <td><strong>${item.title}</strong></td>
+          </tr>
+          <tr>
+            <th>Category</th>
+            <td>${meta.title}</td>
+          </tr>
+          <tr>
+            <th>Conducting Body</th>
+            <td>${org}</td>
+          </tr>
+          <tr>
+            <th>Current Status</th>
+            <td>${meta.status}</td>
+          </tr>
+          <tr>
+            <th>Important Dates &amp; Fees</th>
+            <td>${item.dates || "Official notification page par updated dates, application fee aur age limit dekhein."}</td>
+          </tr>
+          <tr>
+            <th>Eligibility / Qualification</th>
+            <td>${item.eligibility || "Post-wise qualification aur full selection process ke liye neeche official notification open karein."}</td>
+          </tr>
+        </table>
+
+        <div class="notice-box">
+          <strong>Important:</strong> Apply karne ya admit card/result download karne se pehle official notification mein last date, fee aur eligibility zaroor verify karein.
+        </div>
+
+        <div class="modal-actions">
+          <a class="btn-primary" href="${item.link}" target="_blank" rel="noopener noreferrer">${meta.actionLabel} ↗</a>
+          <button class="btn-secondary" id="copyLinkBtn" type="button">Copy Link</button>
+        </div>
+      `;
+
+      document.getElementById("copyLinkBtn").onclick = () => {
+        navigator.clipboard.writeText(item.link).then(() => {
+          document.getElementById("copyLinkBtn").textContent = "Link Copied!";
+        });
+      };
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    document.getElementById("detailModal").onclick = (e) => {
+      if (e.target.id === "detailModal") closeModal();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = allItems.filter((item) => {
+        const matchesCat = currentFilter === "all" || item.category === currentFilter;
+        const matchesSearch = !q || item.title.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      // Top Highlights
+      const hlGrid = document.getElementById("highlightsGrid");
+      const hlItems = filtered.filter((i) => i.highlight).slice(0, 8);
+      hlGrid.innerHTML = "";
+      if (currentFilter === "all" && !q) {
+        hlGrid.style.display = "grid";
+        hlItems.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "hl-card";
+          div.textContent = item.title;
+          div.onclick = () => openDetail(item);
+          hlGrid.appendChild(div);
+        });
+      } else {
+        hlGrid.style.display = "none";
+      }
+
+      // Section Boxes
+      const grid = document.getElementById("sectionsGrid");
+      grid.innerHTML = "";
+      const categories = currentFilter === "all" ? Object.keys(CATEGORY_META) : [currentFilter];
+
+      categories.forEach((cat) => {
+        const meta = CATEGORY_META[cat];
+        const items = filtered.filter((i) => i.category === cat);
+        const card = document.createElement("div");
+        card.className = "section-card";
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.textContent = `${meta.title} (${items.length})`;
+        card.appendChild(header);
+
