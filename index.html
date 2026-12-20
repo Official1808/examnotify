@@ -28,7 +28,7 @@
   <!-- Favicon (ExamKaro Logo) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ab183d'/%3E%3Cpath d='M13 13H35V18H19V22H32V26.5H19V30H35V35H13V13Z' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='12' r='5' fill='%2310b981'/%3E%3C/svg%3E" />
 
-  <!-- Structured Data (Helps Google show ExamKaro.xyz as site name) -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -185,7 +185,7 @@
   </nav>
 
   <!-- Main Container -->
-  <main class="max-w-7xl w-full mx-auto px-1.5 sm:px-4 py-2.5 sm:py-4 flex-1 space-y-2.5 sm:space-y-4">
+  <main class="max-w-7xl w-full mx-auto px-2 sm:px-4 py-2.5 sm:py-4 flex-1 space-y-2.5 sm:space-y-4">
 
     <!-- Search & Status Bar -->
     <section id="toolbarSection" class="bg-white rounded-lg border border-gray-300 p-2 sm:p-3 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-2 sm:gap-2.5 items-stretch lg:items-center">
@@ -297,7 +297,9 @@
     function loadCustomPosts() {
       try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]"); } catch { return []; }
     }
-    function saveCustomPosts() { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPosts)); }
+    function saveCustomPosts() {
+      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPosts));
+    }
     function loadSavedIds() {
       try { return JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY) || "[]"); } catch { return []; }
     }
@@ -373,7 +375,7 @@
     function renderListingItem(post) {
       const isSaved = savedIds.has(post.id);
       return `
-        <li class="py-1 sm:py-1.5 border-b border-dashed border-gray-200 last:border-b-0 flex items-start gap-1 text-[11px] sm:text-[13px] leading-tight sm:leading-snug">
+        <li class="py-1.5 border-b border-dashed border-gray-200 last:border-b-0 flex items-start gap-1.5 text-[12px] sm:text-[13px] leading-snug">
           <span class="text-crimson font-bold shrink-0">•</span>
           <div class="min-w-0">
             <a href="${escapeHtml(postHref(post))}" target="_blank" rel="noopener noreferrer" class="listing-link text-left font-medium">${escapeHtml(post.title)}</a>
@@ -399,12 +401,12 @@
       const slice = posts.slice(0, meta.homeLimit);
       return `
         <div class="cat-box rounded-sm overflow-hidden flex flex-col shadow-sm">
-          <h2 class="bg-crimson text-white text-center font-bold py-1.5 sm:py-2 px-1.5 sm:px-3 text-xs sm:text-base leading-tight">${escapeHtml(meta.label)}</h2>
-          <ul class="px-1.5 sm:px-3 py-1 sm:py-2 flex-1">
-            ${slice.length ? slice.map(renderListingItem).join("") : `<li class="text-gray-500 text-[11px] text-center py-6">No updates found.</li>`}
+          <h2 class="bg-crimson text-white text-center font-bold py-2 px-3 text-sm sm:text-base leading-tight">${escapeHtml(meta.label)}</h2>
+          <ul class="px-2.5 sm:px-3 py-1.5 sm:py-2 flex-1">
+            ${slice.length ? slice.map(renderListingItem).join("") : `<li class="text-gray-500 text-xs text-center py-6">No updates found.</li>`}
           </ul>
-          <div class="px-2 sm:px-3 pb-2 sm:pb-3 pt-1 text-right border-t border-gray-100">
-            <button data-view-more="${catKey}" class="text-[11px] sm:text-xs font-bold text-crimson hover:underline">View More (${posts.length}) →</button>
+          <div class="px-3 pb-2.5 pt-1.5 text-right border-t border-gray-100">
+            <button data-view-more="${catKey}" class="text-xs font-bold text-crimson hover:underline">View More (${posts.length}) →</button>
           </div>
         </div>
       `;
@@ -439,34 +441,25 @@
       const byCat = (k) => filtered.filter((p) => p.category === k);
 
       return `
+        <!-- Top 8 Highlight Tiles -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2.5">${tilesHtml}</section>
 
-        <!-- Row 1: Latest Jobs | Results -->
-        <section class="grid grid-cols-2 gap-1.5 sm:gap-4 mt-2.5 sm:mt-4">
+        <!-- Phone: 1 column | Desktop: 3 columns ek saath -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4 items-start">
           ${renderCategoryBox("job", byCat("job"))}
           ${renderCategoryBox("result", byCat("result"))}
-        </section>
-
-        <!-- Row 2: Answer Key | Admit Card -->
-        <section class="grid grid-cols-2 gap-1.5 sm:gap-4 mt-2.5 sm:mt-4">
-          ${renderCategoryBox("answer", byCat("answer"))}
           ${renderCategoryBox("admit", byCat("admit"))}
         </section>
 
-        <!-- Row 3: Admission | Syllabus -->
-        <section class="grid grid-cols-2 gap-1.5 sm:gap-4 mt-2.5 sm:mt-4">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4 items-start">
+          ${renderCategoryBox("answer", byCat("answer"))}
           ${renderCategoryBox("admission", byCat("admission"))}
           ${renderCategoryBox("syllabus", byCat("syllabus"))}
         </section>
 
-        <!-- Row 4: Certificate | Important -->
-        <section class="grid grid-cols-2 gap-1.5 sm:gap-4 mt-2.5 sm:mt-4">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4 items-start">
           ${renderCategoryBox("certificate", byCat("certificate"))}
           ${renderCategoryBox("important", byCat("important"))}
-        </section>
-
-        <!-- Row 5: Outsourcing / Offline Jobs -->
-        <section class="grid grid-cols-1 mt-2.5 sm:mt-4">
           ${renderCategoryBox("outsourcing", byCat("outsourcing"))}
         </section>
       `;
@@ -504,7 +497,7 @@
             <a href="/" class="text-xs bg-charcoal text-white hover:bg-gray-800 font-bold px-3 py-1.5 rounded">← Back to Home</a>
             <button id="copyPageLinkBtn" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded">Copy Page Link</button>
           </div>
-          <div id="dedicatedPostContent" class="detail-rich text-xs sm:text-sm min-h-[160px]"></div>
+          <div id="dedicatedPostContent" class="detail-rich text-xs sm:text-sm min-h-[160px]">Loading details...</div>
         </section>
       `;
       document.getElementById("copyPageLinkBtn").onclick = () => {
@@ -612,82 +605,110 @@
             ev.preventDefault();
             const fd = new FormData(ev.target);
             customPosts.unshift({
-              id: `custom-${Date.now()}`, title: fd.get("title").trim(),
-              category: fd.get("category"), link: fd.get("link").trim(),
-              badge: "NEW", highlight: Boolean(fd.get("highlight")), slug: ""
+              id: `custom-${Date.now()}`,
+              title: fd.get("title").trim(),
+              category: fd.get("category"),
+              link: fd.get("link").trim(),
+              badge: "NEW",
+              highlight: Boolean(fd.get("highlight")),
+              slug: ""
             });
             saveCustomPosts();
             showToast("Post added!", "success");
             render();
           };
-          document.getElementById("adminLogoutBtn").onclick = () => {
-            adminUnlocked = false;
-            sessionStorage.removeItem("examkaro_admin_unlocked");
-            render();
-          };
+          const logoutBtn = document.getElementById("adminLogoutBtn");
+          if (logoutBtn) {
+            logoutBtn.onclick = () => {
+              adminUnlocked = false;
+              sessionStorage.removeItem("examkaro_admin_unlocked");
+              showToast("Logged out", "info");
+              currentView = "home";
+              render();
+            };
+          }
         }
       }
     }
 
+    async function fetchLiveUpdates() {
+      const pill = document.getElementById("liveStatusPill");
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.items || data.updates || data.posts || []);
+        if (items.length) {
+          livePosts = items.map(normalizeLiveItem);
+          saveCachedPosts(livePosts);
+          pill.textContent = "Live";
+          pill.className = "flex-1 lg:flex-none text-[11px] sm:text-xs font-bold px-3 py-1.5 sm:py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap flex items-center justify-center";
+          render();
+        }
+      } catch {
+        pill.textContent = livePosts.length ? "Cached" : "Offline";
+        pill.className = "flex-1 lg:flex-none text-[11px] sm:text-xs font-bold px-3 py-1.5 sm:py-2 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-center whitespace-nowrap flex items-center justify-center";
+      }
+    }
+
+    // Event Listeners
     document.addEventListener("click", (e) => {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) {
-        if (activePostSlug) { window.location.href = "/"; return; }
-        const target = navBtn.dataset.nav;
+        const id = navBtn.dataset.nav;
         document.getElementById("mobileNavLinks").classList.add("hidden");
-        currentView = (target === "home" || target === "saved") ? target : "category";
-        if (currentView === "category") currentCategory = target;
-        render();
-        return;
-      }
-      const vmBtn = e.target.closest("[data-view-more]");
-      if (vmBtn) {
-        currentView = "category";
-        currentCategory = vmBtn.dataset.viewMore;
+        if (id === "home") { currentView = "home"; currentCategory = "all"; }
+        else if (id === "saved") { currentView = "saved"; }
+        else { currentView = "category"; currentCategory = id; }
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
+
+      const moreBtn = e.target.closest("[data-view-more]");
+      if (moreBtn) {
+        currentView = "category";
+        currentCategory = moreBtn.dataset.viewMore;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const delBtn = e.target.closest("[data-delete-id]");
       if (delBtn) {
-        customPosts = customPosts.filter((p) => p.id !== delBtn.dataset.deleteId);
+        const id = delBtn.dataset.deleteId;
+        customPosts = customPosts.filter((p) => p.id !== id);
         saveCustomPosts();
         showToast("Post deleted", "danger");
         render();
       }
     });
 
-    document.getElementById("mobileMenuBtn").onclick = () => document.getElementById("mobileNavLinks").classList.toggle("hidden");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileNavLinks").classList.toggle("hidden");
+    });
+
     document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("categoryFilter").addEventListener("change", () => { if (currentView !== "home") currentView = "home"; render(); });
-    document.getElementById("clearSearchBtn").onclick = () => {
+    document.getElementById("categoryFilter").addEventListener("change", render);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
       document.getElementById("searchInput").value = "";
       document.getElementById("categoryFilter").value = "all";
       currentView = "home";
       render();
-    };
+    });
 
-    async function loadLiveUpdates() {
-      const pill = document.getElementById("liveStatusPill");
-      if (livePosts.length > 0) pill.textContent = `Live: ${livePosts.length}`;
-      try {
-        const res = await fetch(API_URL, { cache: "no-store" });
-        const data = await res.json();
-        livePosts = (Array.isArray(data) ? data : []).map(normalizeLiveItem);
-        saveCachedPosts(livePosts);
-        pill.textContent = `Live: ${livePosts.length}`;
+    // Secret admin shortcut: Ctrl+Shift+A or ?admin=1
+    if (urlParams.get("admin") === "1") currentView = "admin";
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        currentView = "admin";
         render();
-      } catch {
-        if (livePosts.length === 0) pill.textContent = "Offline";
       }
-    }
+    });
 
-    if (window.location.pathname.replace(/\/+$/, "") === "/admin" || window.location.hash === "#admin") {
-      currentView = "admin";
-    }
+    // Boot
     populateCategorySelect();
     render();
-    if (!activePostSlug) loadLiveUpdates();
+    fetchLiveUpdates();
   </script>
 </body>
 </html>
