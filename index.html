@@ -578,4 +578,58 @@
         header.className = "section-header";
         header.textContent = `${meta.title} (${items.length})`;
         card.appendChild(header);
+        const ul = document.createElement("ul");
+        ul.className = "section-list";
+
+        if (items.length === 0) {
+          ul.innerHTML = `<li class="empty-msg">No updates found.</li>`;
+        } else {
+          items.forEach((item) => {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.className = "item-btn";
+            btn.type = "button";
+            btn.innerHTML = `${item.title}${item.isNew ? '<span class="badge-new">NEW</span>' : ""}`;
+            btn.onclick = () => openDetail(item);
+            li.appendChild(btn);
+            ul.appendChild(li);
+          });
+        }
+
+        card.appendChild(ul);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("navBar").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#navBar button").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentFilter = e.target.dataset.filter;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    async function loadUpdates() {
+      const pill = document.getElementById("statusPill");
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allItems = cleanItems(Array.isArray(data) ? data : []);
+        pill.textContent = `Live: ${allItems.length} Updates`;
+      } catch (err) {
+        pill.textContent = "Unable to load live feed";
+        pill.style.color = "#b91c1c";
+        pill.style.background = "#fef2f2";
+        pill.style.borderColor = "#fecaca";
+      }
+      render();
+    }
+
+    loadUpdates();
+  </script>
+</body>
+</html>
 
