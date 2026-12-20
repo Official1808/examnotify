@@ -3,533 +3,797 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExamNotify — Sarkari Result, Latest Jobs, Admit Card &amp; Answer Key</title>
+  <title>ExamNotify.xyz — Latest Govt Jobs, Results, Admit Card &amp; Answer Key</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            crimson: '#ab183d',
+            charcoal: '#030712'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --primary: #ab183d;
-      --primary-dark: #87112f;
-      --navy: #102a43;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #616e7c;
-      --border: #d9e2ec;
-      --accent-green: #0f766e;
-      --accent-blue: #1d4ed8;
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f3f4f6; }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: marquee 32s linear infinite;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    /* Header */
-    .header {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      padding: 18px 14px;
-    }
-    .header h1 {
-      font-size: 2rem;
-      letter-spacing: 0.5px;
-      font-weight: 800;
-    }
-    .header p {
-      font-size: 0.95rem;
-      opacity: 0.95;
-      margin-top: 2px;
-    }
-
-    /* Navigation */
-    .nav {
-      background: var(--navy);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .nav button {
-      background: transparent;
-      border: none;
-      color: #f0f4f8;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .nav button:hover,
-    .nav button.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 16px auto 40px;
-      padding: 0 12px;
-    }
-
-    /* Search + Status Bar */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box:focus {
-      border-color: var(--primary);
-    }
-    .status-pill {
-      font-size: 0.82rem;
-      color: var(--accent-green);
-      font-weight: 600;
-      background: #e6fffa;
-      border: 1px solid #99f6e4;
-      padding: 6px 10px;
-      border-radius: 999px;
-    }
-
-    /* Top Highlight Boxes */
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .hl-card {
-      background: linear-gradient(135deg, #ab183d, #7f102c);
-      color: #fff;
-      padding: 13px 10px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 68px;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .hl-card:nth-child(2) { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); }
-    .hl-card:nth-child(3) { background: linear-gradient(135deg, #0f766e, #115e59); }
-    .hl-card:nth-child(4) { background: linear-gradient(135deg, #b45309, #92400e); }
-    .hl-card:nth-child(5) { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
-    .hl-card:nth-child(6) { background: linear-gradient(135deg, #be123c, #881337); }
-    .hl-card:nth-child(7) { background: linear-gradient(135deg, #047857, #065f46); }
-    .hl-card:nth-child(8) { background: linear-gradient(135deg, #334e68, #102a43); }
-    .hl-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
-    }
-
-    /* Main Columns */
-    .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .section-card {
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .section-header {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      padding: 10px 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-    .section-list {
-      list-style: none;
-      padding: 10px 12px;
-      flex: 1;
-    }
-    .section-list li {
-      border-bottom: 1px dashed var(--border);
-      padding: 8px 2px;
-    }
-    .section-list li:last-child {
-      border-bottom: none;
-    }
-    .item-btn {
-      background: none;
-      border: none;
-      color: var(--accent-blue);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      width: 100%;
-      line-height: 1.4;
-      padding: 0;
-    }
-    .item-btn:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    .badge-new {
-      display: inline-block;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-      margin-left: 5px;
-      vertical-align: middle;
-    }
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
-      padding: 18px 8px;
-    }
-
-    /* Full Detail Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(16, 42, 67, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 100;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 700px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      border: 2px solid var(--primary);
-    }
-    .modal-header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-    }
-    .modal-header h2 {
-      font-size: 1.15rem;
-      line-height: 1.35;
-    }
-    .close-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      font-size: 1.3rem;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
-    .modal-body {
-      padding: 18px;
-    }
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .meta-tag {
-      background: #f0f4f8;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .detail-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 18px;
-      font-size: 0.92rem;
-    }
-    .detail-table th,
-    .detail-table td {
-      border: 1px solid var(--border);
-      padding: 9px 11px;
-      text-align: left;
-    }
-    .detail-table th {
-      background: #f8fafc;
-      color: var(--navy);
-      width: 36%;
-    }
-    .notice-box {
-      background: #fffbeb;
-      border-left: 4px solid #d97706;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: #78350f;
-      border-radius: 4px;
-      margin-bottom: 18px;
-    }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn-primary {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-    .btn-secondary {
-      display: inline-block;
-      background: #e2e8f0;
-      color: var(--navy);
-      border: none;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 18px 12px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-
-    @media (max-width: 900px) {
-      .highlights-grid { grid-template-columns: repeat(2, 1fr); }
-      .sections-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .sections-grid { grid-template-columns: 1fr; }
-      .header h1 { font-size: 1.6rem; }
+    .cat-box { border: 2px solid #ab183d; background: #ffffff; }
+    .listing-link { color: #1d4ed8; text-decoration: underline; }
+    .listing-link:hover { color: #ab183d; }
+    .toast-enter { animation: slideUp 0.2s ease-out; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body>
+<body class="text-gray-900 min-h-screen flex flex-col">
 
-  <header class="header">
-    <h1>ExamNotify.xyz</h1>
-    <p>Sarkari Result, Latest Govt Jobs, Admit Card, Answer Key &amp; Admissions</p>
+  <!-- Header -->
+  <header class="bg-crimson text-white text-center py-5 px-3">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">ExamNotify.xyz</h1>
+    <p class="text-xs md:text-sm text-rose-100 mt-1 font-medium">
+      Sarkari Result, Latest Govt Jobs, Admit Card, Answer Key, Syllabus &amp; Admissions
+    </p>
   </header>
 
-  <nav class="nav" id="navBar">
-    <button class="active" data-filter="all">Home</button>
-    <button data-filter="result">Result</button>
-    <button data-filter="admit">Admit Card</button>
-    <button data-filter="job">Latest Jobs</button>
-    <button data-filter="answer">Answer Key</button>
-    <button data-filter="syllabus">Syllabus</button>
-    <button data-filter="admission">Admission</button>
+  <!-- Sticky Navigation -->
+  <nav class="bg-charcoal text-white sticky top-0 z-30 shadow">
+    <div class="max-w-6xl mx-auto px-3">
+      <div class="flex items-center justify-between md:justify-center h-12">
+        <span class="md:hidden text-sm font-bold text-rose-300">Menu</span>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded hover:bg-gray-800" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div id="navLinks" class="hidden md:flex items-center flex-wrap gap-1 text-sm font-semibold"></div>
+      </div>
+      <div id="mobileNavLinks" class="hidden md:hidden pb-3 space-y-1 text-sm font-semibold"></div>
+    </div>
   </nav>
 
-  <main class="container">
-    <div class="toolbar">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="Search exam name (e.g. RRB, SSC, UP Police, CTET, IBPS)..."
-      />
-      <div class="status-pill" id="statusPill">Loading live updates...</div>
-    </div>
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-3 py-4 flex-1 space-y-4">
 
-    <div class="highlights-grid" id="highlightsGrid"></div>
-    <div class="sections-grid" id="sectionsGrid"></div>
+    <!-- Top Search Bar -->
+    <section class="bg-white rounded-lg border border-gray-300 p-3 shadow-sm flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search title, organization, summary, eligibility..."
+        class="flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson"
+      />
+      <select id="categoryFilter" class="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-crimson">
+        <option value="all">All Categories</option>
+      </select>
+      <button id="clearSearchBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-semibold px-4 py-2 rounded-md transition">
+        Clear
+      </button>
+      <span id="liveStatusPill" class="text-xs font-bold px-3 py-2 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-center whitespace-nowrap">
+        Loading live...
+      </span>
+    </section>
+
+    <!-- Scrolling Ticker Bar -->
+    <section class="bg-white border border-gray-300 rounded-md overflow-hidden flex items-center text-sm shadow-sm">
+      <span class="bg-red-600 text-white font-extrabold px-3 py-1.5 text-xs uppercase tracking-wider shrink-0">LATEST</span>
+      <div class="ticker-wrap flex-1 py-1.5 px-3">
+        <div id="tickerTrack" class="ticker-track"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic View Container -->
+    <div id="appView"></div>
+
+    <!-- Bottom Info Box -->
+    <section class="bg-white border-2 border-gray-300 rounded-md p-4 text-xs md:text-sm text-gray-700 space-y-1.5">
+      <h3 class="font-bold text-crimson text-sm md:text-base">Disclaimer &amp; About ExamNotify.xyz</h3>
+      <p>
+        ExamNotify.xyz aggregates live recruitment, result, admit card, answer key, syllabus, and admission updates automatically. Some fallback/demo records may be shown if the live feed is temporarily unavailable. Always verify dates, fees, eligibility, and official links directly on the respective official government portals before applying.
+      </p>
+    </section>
   </main>
 
-  <!-- Full Detail Modal -->
-  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <h2 id="modalTitle">Notification Details</h2>
-        <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+  <footer class="bg-charcoal text-gray-300 text-center text-xs py-4 px-3 mt-6">
+    © <span id="yearNow"></span> ExamNotify.xyz — Automated Indian Government Job &amp; Exam Portal
+  </footer>
+
+  <!-- Notification Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3" aria-hidden="true">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-lg border-2 border-crimson shadow-2xl">
+      <div class="bg-crimson text-white px-4 py-3 flex items-start justify-between gap-3 sticky top-0 z-10">
+        <div>
+          <span id="modalCatBadge" class="inline-block bg-white/20 text-[11px] font-bold uppercase px-2 py-0.5 rounded mb-1"></span>
+          <h2 id="modalTitle" class="text-base md:text-lg font-bold leading-snug"></h2>
+          <p id="modalOrgDate" class="text-xs text-rose-100 mt-0.5"></p>
+        </div>
+        <button id="closeModalBtn" class="bg-white/20 hover:bg-white/30 text-white rounded w-8 h-8 text-xl leading-none shrink-0" aria-label="Close">&times;</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div id="modalContent" class="p-4 space-y-4 text-sm"></div>
     </div>
   </div>
 
-  <footer class="footer">
-    © <span id="year"></span> ExamNotify.xyz — Automated Government Exam &amp; Job Updates.
-  </footer>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
 
   <script>
     const API_URL = "https://examnotify-sync.examnotify.workers.dev/api/updates";
+    const STORAGE_CUSTOM_KEY = "examnotify_custom_posts_v1";
+    const STORAGE_SAVED_KEY = "examnotify_saved_ids_v1";
 
-    const CATEGORY_META = {
-      result: { title: "Results", actionLabel: "Check Result / Full Details", status: "Result Out / Merit Updated" },
-      admit: { title: "Admit Card", actionLabel: "Download Admit Card / Details", status: "Admit Card / Exam City Live" },
-      job: { title: "Latest Jobs", actionLabel: "View Full Notification & Apply", status: "Recruitment Update" },
-      answer: { title: "Answer Key", actionLabel: "Download Answer Key / Details", status: "Answer Key Available" },
-      syllabus: { title: "Syllabus", actionLabel: "View Syllabus / Exam Pattern", status: "Syllabus & Pattern" },
-      admission: { title: "Admission", actionLabel: "View Admission / Counselling Details", status: "Admission / Counselling" }
+    // Change this password before publishing
+    const ADMIN_PASSWORD = "ChangeThisStrongPass@2026";
+    let adminUnlocked = sessionStorage.getItem("examnotify_admin_unlocked") === "true";
+
+    const HIGHLIGHT_COLORS = [
+      "#868A08", "#0404B4", "#FB5E03", "#8C0101",
+      "#FB0303", "#0B610B", "#FF00BF", "#0080FF"
+    ];
+
+    const CATEGORIES = {
+      job: { label: "Latest Jobs", nav: "Latest Jobs" },
+      result: { label: "Results", nav: "Results" },
+      admit: { label: "Admit Card", nav: "Admit Card" },
+      answer: { label: "Answer Key", nav: "Answer Key" },
+      syllabus: { label: "Syllabus", nav: "Syllabus" },
+      admission: { label: "Admission", nav: "Admission" },
+      certificate: { label: "Certificate Verification", nav: "Certificate" },
+      important: { label: "Important", nav: "Important" }
     };
 
-    const SKIP_WORDS = ["sarkariresult tools", "meditation"];
-    let allItems = [];
-    let currentFilter = "all";
+    const SEED_DEMO = [
+      {
+        id: "demo-syl-1", title: "SSC CGL 2026 Tier-I & II Exam Pattern / Syllabus", category: "syllabus",
+        badge: "UPDATED", organization: "SSC", postDate: "2026-12-18", lastDate: "Refer Official PDF",
+        vacancies: "As per Notice", feeGen: "₹0 (Free)", feeSc: "₹0 (Free)", ageLimit: "N/A",
+        eligibility: "Bachelor's Degree in any discipline from a recognized University.",
+        summary: "Detailed topic-wise syllabus and marking scheme for SSC CGL Tier-I & Tier-II.",
+        link: "https://ssc.gov.in/", highlight: false, isSample: true
+      },
+      {
+        id: "demo-syl-2", title: "Railway RRB Group D CBT Exam Syllabus 2026-27", category: "syllabus",
+        badge: "NEW", organization: "Railway RRB", postDate: "2026-12-16", lastDate: "Refer Official PDF",
+        vacancies: "35,600 Posts", feeGen: "₹0 (Free)", feeSc: "₹0 (Free)", ageLimit: "18–33 Years",
+        eligibility: "10th Pass / ITI equivalent from NCVT/SCVT.",
+        summary: "Mathematics, General Intelligence, General Science & Current Affairs syllabus.",
+        link: "https://www.rrbcdg.gov.in/", highlight: false, isSample: true
+      },
+      {
+        id: "demo-cert-1", title: "UP Scholarship Online Verification Status 2026-27", category: "certificate",
+        badge: "UPDATED", organization: "UP Govt", postDate: "2026-12-15", lastDate: "31 Dec 2026",
+        vacancies: "All Eligible Students", feeGen: "₹0", feeSc: "₹0", ageLimit: "As per Class",
+        eligibility: "Pre-Matric / Post-Matric students enrolled in recognized UP institutions.",
+        summary: "Check district-level verification status and correction schedule online.",
+        link: "https://scholarship.up.gov.in/", highlight: false, isSample: true
+      },
+      {
+        id: "demo-cert-2", title: "Aadhaar Card / PAN Card Link Status & Verification", category: "certificate",
+        badge: "", organization: "UIDAI / IT Dept", postDate: "2026-12-12", lastDate: "Ongoing",
+        vacancies: "N/A", feeGen: "As applicable", feeSc: "As applicable", ageLimit: "All Citizens",
+        eligibility: "Valid Aadhaar and PAN card holders.",
+        summary: "Verify PAN-Aadhaar linking status directly on the Income Tax e-Filing portal.",
+        link: "https://www.incometax.gov.in/", highlight: false, isSample: true
+      },
+      {
+        id: "demo-imp-1", title: "DigiLocker Official Marksheet & Certificate Download", category: "important",
+        badge: "UPDATED", organization: "MeitY", postDate: "2026-12-14", lastDate: "Ongoing",
+        vacancies: "N/A", feeGen: "₹0 (Free)", feeSc: "₹0 (Free)", ageLimit: "All Citizens",
+        eligibility: "Aadhaar-linked mobile number required.",
+        summary: "Access verified CBSE, State Board, Driving License, and University marksheets.",
+        link: "https://www.digilocker.gov.in/", highlight: false, isSample: true
+      },
+      {
+        id: "demo-imp-2", title: "One Time Registration (OTR) Portal — SSC & UPPSC", category: "important",
+        badge: "NEW", organization: "SSC / UPPSC", postDate: "2026-12-10", lastDate: "Ongoing",
+        vacancies: "N/A", feeGen: "₹0 (Free)", feeSc: "₹0 (Free)", ageLimit: "18+ Years",
+        eligibility: "Required before applying to upcoming SSC & State PSC recruitments.",
+        summary: "Complete OTR once to auto-fill basic profile details in future exams.",
+        link: "https://ssc.gov.in/", highlight: false, isSample: true
+      }
+    ];
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    let livePosts = [];
+    let customPosts = loadCustomPosts();
+    let savedIds = new Set(loadSavedIds());
+    let currentView = "home"; // home | saved | admin | category
+    let currentCategory = "all";
+    let editingId = null;
 
-    function extractOrganization(title) {
-      const patterns = [
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, type = "success") {
+      const colors = {
+        success: "bg-emerald-700 text-white",
+        info: "bg-slate-800 text-white",
+        danger: "bg-red-700 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `toast-enter px-4 py-2.5 rounded-md shadow-lg text-sm font-semibold ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      document.getElementById("toastContainer").appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function loadCustomPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CUSTOM_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+    function saveCustomPosts() {
+      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPosts));
+    }
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SAVED_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+    function persistSavedIds() {
+      localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify([...savedIds]));
+    }
+
+    function inferOrg(title) {
+      const list = [
         "Railway RRB", "RRB", "SSC", "UPSC", "UPSSSC", "UPPSC", "IBPS",
         "Indian Airforce", "Indian Coast Guard", "RSSB", "RPSC", "BPSC",
         "Bihar BSSC", "Bihar Board", "Bihar BSEB", "HSSC", "Haryana",
         "UKPSC", "ISRO", "Supreme Court", "Allahabad High Court", "UP Police",
         "UPESSC", "UPTET", "CTET", "CLAT", "IIT GATE", "KVS NVS", "HPPSC", "NCL", "BHEL", "NFL"
       ];
-      for (const p of patterns) {
+      for (const p of list) {
         if (title.toLowerCase().includes(p.toLowerCase())) return p;
       }
       return title.split(" ").slice(0, 2).join(" ");
     }
 
-    function extractYear(title) {
-      const m = title.match(/20\d{2}/);
-      return m ? m[0] : "2026–2027";
+    function normalizeLiveItem(item, idx) {
+      const t = (item.title || "").toLowerCase();
+      const cat = CATEGORIES[item.category] ? item.category : "job";
+      let badge = item.isNew ? "NEW" : "";
+      if (t.includes("- out") || t.includes("result - out") || t.includes("admit card 2026 - out")) badge = "OUT";
+      else if (t.includes("updated") || t.includes("revised")) badge = "UPDATED";
+
+      return {
+        id: `live-${idx}-${btoa(unescape(encodeURIComponent(item.link))).slice(0, 10)}`,
+        title: item.title,
+        category: cat,
+        badge,
+        organization: inferOrg(item.title),
+        postDate: "Live Sync",
+        lastDate: "See Official Notification",
+        vacancies: (item.title.match(/\(([^)]*post[^)]*)\)/i) || [])[1] || "As per Notice",
+        feeGen: "Check Official Notice",
+        feeSc: "Check Official Notice",
+        ageLimit: "As per Notification Rules",
+        eligibility: "Refer to the official notification PDF for exact post-wise qualification and selection process.",
+        summary: `${item.title} — ${CATEGORIES[cat].label} update synced automatically.`,
+        link: item.link,
+        highlight: Boolean(item.highlight),
+        isLive: true
+      };
     }
 
-    function cleanItems(raw) {
-      const seen = new Set();
-      return raw.filter((item) => {
-        if (!item || !item.title || !item.link) return false;
-        const t = item.title.toLowerCase();
-        if (SKIP_WORDS.some((w) => t.includes(w))) return false;
-        if (seen.has(item.link)) return false;
-        seen.add(item.link);
-        return true;
+    function getAllPosts() {
+      return [...customPosts, ...livePosts, ...SEED_DEMO];
+    }
+
+    function renderNav() {
+      const items = [
+        { id: "home", label: "Home" },
+        { id: "job", label: "Latest Jobs" },
+        { id: "result", label: "Results" },
+        { id: "admit", label: "Admit Card" },
+        { id: "answer", label: "Answer Key" },
+        { id: "syllabus", label: "Syllabus" },
+        { id: "admission", label: "Admission" },
+        { id: "saved", label: `Saved (${savedIds.size})` }
+      ];
+
+      const makeBtn = (item, mobile = false) => {
+        const active =
+          (item.id === "home" && currentView === "home") ||
+          (item.id === "saved" && currentView === "saved") ||
+          (currentView === "category" && currentCategory === item.id);
+        const cls = `${mobile ? "block w-full text-left" : ""} px-3 py-2 rounded transition ${
+          active ? "bg-crimson text-white" : "hover:bg-gray-800 text-gray-100"
+        }`;
+        return `<button data-nav="${item.id}" class="${cls}">${escapeHtml(item.label)}</button>`;
+      };
+
+      document.getElementById("navLinks").innerHTML = items.map((i) => makeBtn(i, false)).join("");
+      document.getElementById("mobileNavLinks").innerHTML = items.map((i) => makeBtn(i, true)).join("");
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById("categoryFilter");
+      sel.innerHTML = `<option value="all">All Categories</option>` +
+        Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${escapeHtml(v.label)}</option>`).join("");
+    }
+
+    function renderTicker() {
+      const latest = getAllPosts().slice(0, 12);
+      const html = latest.map((p) =>
+        `<button data-open-id="${escapeHtml(p.id)}" class="hover:text-crimson font-medium text-gray-800 transition">• ${escapeHtml(p.title)}</button>`
+      ).join("");
+      document.getElementById("tickerTrack").innerHTML = html + html;
+    }
+
+    function badgeHtml(badge) {
+      if (!badge) return "";
+      const b = badge.toUpperCase();
+      if (b === "NEW") return `<span class="ml-1.5 inline-block bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>`;
+      if (b === "OUT") return `<span class="ml-1.5 inline-block bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">OUT</span>`;
+      if (b === "UPDATED") return `<span class="ml-1.5 inline-block bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">UPDATED</span>`;
+      return `<span class="ml-1.5 inline-block bg-gray-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${escapeHtml(b)}</span>`;
+    }
+
+    function renderListingItem(post) {
+      const isSaved = savedIds.has(post.id);
+      return `
+        <li class="py-1.5 border-b border-dashed border-gray-200 last:border-b-0 flex items-start gap-1.5 text-[13px] leading-snug">
+          <span class="text-crimson font-bold">•</span>
+          <div>
+            <button data-open-id="${escapeHtml(post.id)}" class="listing-link text-left font-medium">${escapeHtml(post.title)}</button>
+            ${badgeHtml(post.badge)}
+            ${isSaved ? `<span class="ml-1 inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-1.5 py-0.5 rounded">Saved</span>` : ""}
+          </div>
+        </li>
+      `;
+    }
+
+    function getFilteredPosts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      return getAllPosts().filter((p) => {
+        const matchCat = cat === "all" || p.category === cat;
+        const hay = `${p.title} ${p.organization} ${p.summary} ${p.eligibility}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
       });
     }
 
-    function openDetail(item) {
-      const meta = CATEGORY_META[item.category] || CATEGORY_META.job;
-      const org = extractOrganization(item.title);
-      const year = extractYear(item.title);
+    function renderCategoryBox(catKey, posts, limit, showViewMore = true) {
+      const meta = CATEGORIES[catKey];
+      const slice = posts.slice(0, limit);
+      return `
+        <div class="cat-box rounded overflow-hidden flex flex-col shadow-sm">
+          <div class="bg-crimson text-white text-center font-bold py-2 px-3 text-base">${escapeHtml(meta.label)}</div>
+          <ul class="px-3 py-2 flex-1">
+            ${slice.length ? slice.map(renderListingItem).join("") : `<li class="text-gray-500 text-xs text-center py-6">No updates found.</li>`}
+          </ul>
+          ${showViewMore ? `
+            <div class="px-3 pb-3 text-right">
+              <button data-view-more="${catKey}" class="text-xs font-bold text-crimson hover:underline">View More →</button>
+            </div>` : ""}
+        </div>
+      `;
+    }
 
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalBody").innerHTML = `
-        <div class="meta-row">
-          <span class="meta-tag">${meta.title}</span>
-          <span class="meta-tag">Board: ${org}</span>
-          <span class="meta-tag">Year: ${year}</span>
+    function renderHome() {
+      const filtered = getFilteredPosts();
+      const highlights = getAllPosts().filter((p) => p.highlight).slice(0, 8);
+      const q = document.getElementById("searchInput").value.trim();
+      const cat = document.getElementById("categoryFilter").value;
+
+      if (q || cat !== "all") {
+        return `
+          <section class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <h2 class="text-lg font-bold text-crimson">Search Results (${filtered.length})</h2>
+              <button data-nav="home" class="text-xs bg-gray-200 hover:bg-gray-300 font-semibold px-3 py-1.5 rounded">Back to Home</button>
+            </div>
+            <ul>${filtered.length ? filtered.map(renderListingItem).join("") : `<li class="text-sm text-gray-500 py-8 text-center">No matching notifications found.</li>`}</ul>
+          </section>
+        `;
+      }
+
+      const tilesHtml = highlights.map((p, idx) => `
+        <button
+          data-open-id="${escapeHtml(p.id)}"
+          style="background-color: ${HIGHLIGHT_COLORS[idx % HIGHLIGHT_COLORS.length]}"
+          class="text-white font-bold text-xs md:text-sm rounded-md px-2.5 py-4 min-h-[70px] flex items-center justify-center text-center shadow hover:opacity-95 transition leading-snug"
+        >
+          ${escapeHtml(p.title)}
+        </button>
+      `).join("");
+
+      const byCat = (k) => filtered.filter((p) => p.category === k);
+
+      return `
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-2.5">${tilesHtml}</section>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          ${renderCategoryBox("result", byCat("result"), 6)}
+          ${renderCategoryBox("admit", byCat("admit"), 6)}
+          ${renderCategoryBox("job", byCat("job"), 6)}
+        </section>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          ${renderCategoryBox("answer", byCat("answer"), 6)}
+          ${renderCategoryBox("syllabus", byCat("syllabus"), 6)}
+          ${renderCategoryBox("admission", byCat("admission"), 6)}
+        </section>
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          ${renderCategoryBox("certificate", byCat("certificate"), 4, true)}
+          ${renderCategoryBox("important", byCat("important"), 4, true)}
+        </section>
+      `;
+    }
+
+    function renderListView(title, posts) {
+      return `
+        <section class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3 border-b pb-2">
+            <h2 class="text-lg font-extrabold text-crimson">${escapeHtml(title)} <span class="text-gray-500 text-sm font-semibold">(${posts.length} records)</span></h2>
+            <button data-nav="home" class="text-xs bg-charcoal text-white hover:bg-gray-800 font-semibold px-3 py-1.5 rounded">← Back to Home</button>
+          </div>
+          <ul>${posts.length ? posts.map(renderListingItem).join("") : `<li class="text-sm text-gray-500 py-8 text-center">No records available in this view.</li>`}</ul>
+        </section>
+      `;
+    }
+
+    function renderAdminPanel() {
+      const e = editingId ? customPosts.find((p) => p.id === editingId) : null;
+      return `
+        <section class="space-y-4">
+          <div class="bg-white border-2 border-crimson rounded-md p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg font-extrabold text-crimson">${e ? "Edit Post" : "Admin Panel — Add New Notification"}</h2>
+              <div class="flex flex-wrap gap-2">
+                <button id="exportJsonBtn" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded">Export JSON</button>
+                <button id="resetDemoBtn" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-1.5 rounded">Reset Custom Data</button>
+                <button id="adminLogoutBtn" class="bg-charcoal hover:bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded">Logout</button>
+                <button data-nav="home" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold px-3 py-1.5 rounded">Back to Home</button>
+              </div>
+            </div>
+            <form id="adminForm" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+              <input required name="title" value="${escapeHtml(e?.title || "")}" placeholder="Post / Exam Title *" class="border rounded px-3 py-2 md:col-span-2" />
+              <select name="category" class="border rounded px-3 py-2 bg-white">
+                ${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}" ${e?.category === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+              </select>
+              <select name="badge" class="border rounded px-3 py-2 bg-white">
+                <option value="">No Badge</option>
+                <option value="NEW" ${e?.badge === "NEW" ? "selected" : ""}>NEW</option>
+                <option value="OUT" ${e?.badge === "OUT" ? "selected" : ""}>OUT</option>
+                <option value="UPDATED" ${e?.badge === "UPDATED" ? "selected" : ""}>UPDATED</option>
+              </select>
+              <input name="organization" value="${escapeHtml(e?.organization || "")}" placeholder="Organization (e.g. SSC, RRB)" class="border rounded px-3 py-2" />
+              <input name="postDate" type="date" value="${escapeHtml(e?.postDate || new Date().toISOString().slice(0, 10))}" class="border rounded px-3 py-2" />
+              <input name="vacancies" value="${escapeHtml(e?.vacancies || "")}" placeholder="Total Vacancies (e.g. 5000 Posts)" class="border rounded px-3 py-2" />
+              <input name="lastDate" value="${escapeHtml(e?.lastDate || "")}" placeholder="Last Date (e.g. 31 Jan 2027)" class="border rounded px-3 py-2" />
+              <input name="ageLimit" value="${escapeHtml(e?.ageLimit || "")}" placeholder="Age Limit (e.g. 18–30 Years)" class="border rounded px-3 py-2" />
+              <input name="feeGen" value="${escapeHtml(e?.feeGen || "")}" placeholder="Fee Gen/OBC/EWS (e.g. ₹100)" class="border rounded px-3 py-2" />
+              <input name="feeSc" value="${escapeHtml(e?.feeSc || "")}" placeholder="Fee SC/ST/Female (e.g. ₹0)" class="border rounded px-3 py-2" />
+              <input name="link" value="${escapeHtml(e?.link || "https://examnotify.xyz")}" placeholder="Official Link URL" class="border rounded px-3 py-2" />
+              <textarea name="summary" rows="2" placeholder="Short Summary" class="border rounded px-3 py-2 md:col-span-3">${escapeHtml(e?.summary || "")}</textarea>
+              <textarea name="eligibility" rows="2" placeholder="Eligibility / Qualification" class="border rounded px-3 py-2 md:col-span-3">${escapeHtml(e?.eligibility || "")}</textarea>
+              <label class="flex items-center gap-2 md:col-span-2 text-xs font-semibold">
+                <input name="highlight" type="checkbox" ${e?.highlight ? "checked" : ""} class="w-4 h-4 accent-crimson" />
+                Feature in top 8 highlight tiles
+              </label>
+              <div class="flex gap-2 justify-end">
+                ${e ? `<button type="button" id="cancelEditBtn" class="bg-gray-200 px-4 py-2 rounded font-semibold">Cancel</button>` : ""}
+                <button type="submit" class="bg-crimson hover:bg-rose-800 text-white px-5 py-2 rounded font-bold">${e ? "Update Post" : "Save Post"}</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white border border-gray-300 rounded-md p-4 shadow-sm overflow-x-auto">
+            <h3 class="font-bold text-gray-800 mb-2">Custom Posts (${customPosts.length})</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-gray-100 border-b">
+                  <th class="p-2">Title</th>
+                  <th class="p-2">Category</th>
+                  <th class="p-2">Post Date</th>
+                  <th class="p-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${customPosts.length ? customPosts.map((p) => `
+                  <tr class="border-b hover:bg-gray-50">
+                    <td class="p-2 font-medium">${escapeHtml(p.title)}</td>
+                    <td class="p-2">${escapeHtml(CATEGORIES[p.category]?.label || p.category)}</td>
+                    <td class="p-2">${escapeHtml(p.postDate)}</td>
+                    <td class="p-2 text-right space-x-1 whitespace-nowrap">
+                      <button data-edit-id="${escapeHtml(p.id)}" class="bg-blue-600 text-white px-2.5 py-1 rounded font-semibold">Edit</button>
+                      <button data-delete-id="${escapeHtml(p.id)}" class="bg-red-600 text-white px-2.5 py-1 rounded font-semibold">Delete</button>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4" class="p-4 text-center text-gray-500">No custom posts yet. Add one above!</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      renderTicker();
+      const view = document.getElementById("appView");
+      if (currentView === "home") {
+        view.innerHTML = renderHome();
+      } else if (currentView === "category") {
+        const list = getFilteredPosts().filter((p) => p.category === currentCategory);
+        view.innerHTML = renderListView(CATEGORIES[currentCategory]?.label || "Category", list);
+      } else if (currentView === "saved") {
+        const list = getAllPosts().filter((p) => savedIds.has(p.id));
+        view.innerHTML = renderListView("Saved Bookmarks", list);
+      } else if (currentView === "admin") {
+        if (!adminUnlocked) {
+          view.innerHTML = `
+            <section class="max-w-md mx-auto bg-white border-2 border-crimson rounded-md p-6 shadow-sm mt-8">
+              <h2 class="text-xl font-extrabold text-crimson text-center mb-1">Admin Login</h2>
+              <p class="text-xs text-gray-500 text-center mb-4">Authorized access only</p>
+              <form id="adminLoginForm" class="space-y-3">
+                <input id="adminPassInput" type="password" required placeholder="Enter admin password" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-crimson" />
+                <button type="submit" class="w-full bg-crimson hover:bg-rose-800 text-white font-bold py-2 rounded text-sm">Unlock Admin Panel</button>
+              </form>
+            </section>
+          `;
+          document.getElementById("adminLoginForm").onsubmit = (ev) => {
+            ev.preventDefault();
+            if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
+              adminUnlocked = true;
+              sessionStorage.setItem("examnotify_admin_unlocked", "true");
+              showToast("Admin panel unlocked!", "success");
+              render();
+            } else {
+              showToast("Wrong password!", "danger");
+            }
+          };
+        } else {
+          view.innerHTML = renderAdminPanel();
+          bindAdminEvents();
+        }
+      }
+    }
+
+    function openDetailModal(id) {
+      const p = getAllPosts().find((item) => item.id === id);
+      if (!p) return;
+      const isSaved = savedIds.has(p.id);
+
+      document.getElementById("modalCatBadge").textContent = CATEGORIES[p.category]?.label || p.category;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalOrgDate").textContent = `${p.organization} • Post Date: ${p.postDate}`;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="flex flex-wrap gap-2">
+          <button id="modalBookmarkBtn" class="${isSaved ? "bg-blue-700 text-white" : "bg-gray-200 text-gray-800"} text-xs font-bold px-3 py-1.5 rounded">
+            ${isSaved ? "★ Saved" : "☆ Save Bookmark"}
+          </button>
+          <button id="modalCopyBtn" class="bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded">Copy Summary</button>
+          ${badgeHtml(p.badge)}
         </div>
 
-        <table class="detail-table">
-          <tr>
-            <th>Post / Exam Name</th>
-            <td><strong>${item.title}</strong></td>
-          </tr>
-          <tr>
-            <th>Category</th>
-            <td>${meta.title}</td>
-          </tr>
-          <tr>
-            <th>Conducting Body</th>
-            <td>${org}</td>
-          </tr>
-          <tr>
-            <th>Current Status</th>
-            <td>${meta.status}</td>
-          </tr>
-          <tr>
-            <th>Important Dates &amp; Fees</th>
-            <td>${item.dates || "Official notification page par updated dates, application fee aur age limit dekhein."}</td>
-          </tr>
-          <tr>
-            <th>Eligibility / Qualification</th>
-            <td>${item.eligibility || "Post-wise qualification aur full selection process ke liye neeche official notification open karein."}</td>
-          </tr>
-        </table>
-
-        <div class="notice-box">
-          <strong>Important:</strong> Apply karne ya admit card/result download karne se pehle official notification mein last date, fee aur eligibility zaroor verify karein.
+        <div class="bg-gray-50 border rounded p-3">
+          <h4 class="font-bold text-gray-800 mb-1">Short Summary</h4>
+          <p class="text-gray-700">${escapeHtml(p.summary)}</p>
         </div>
 
-        <div class="modal-actions">
-          <a class="btn-primary" href="${item.link}" target="_blank" rel="noopener noreferrer">${meta.actionLabel} ↗</a>
-          <button class="btn-secondary" id="copyLinkBtn" type="button">Copy Link</button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="border border-gray-300 rounded overflow-hidden">
+            <div class="bg-crimson text-white font-bold text-xs px-3 py-1.5">Important Dates</div>
+            <div class="p-3 text-xs space-y-1">
+              <p><strong>Post Date:</strong> ${escapeHtml(p.postDate)}</p>
+              <p><strong>Last Date / Schedule:</strong> ${escapeHtml(p.lastDate)}</p>
+            </div>
+          </div>
+          <div class="border border-gray-300 rounded overflow-hidden">
+            <div class="bg-crimson text-white font-bold text-xs px-3 py-1.5">Application Fee</div>
+            <div class="p-3 text-xs space-y-1">
+              <p><strong>Gen / OBC / EWS:</strong> ${escapeHtml(p.feeGen)}</p>
+              <p><strong>SC / ST / Female:</strong> ${escapeHtml(p.feeSc)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="border border-gray-300 rounded p-3 bg-rose-50/50 text-xs">
+            <strong class="block text-crimson mb-0.5">Age Limit</strong>
+            ${escapeHtml(p.ageLimit)}
+          </div>
+          <div class="border border-gray-300 rounded p-3 bg-rose-50/50 text-xs">
+            <strong class="block text-crimson mb-0.5">Total Vacancy / Posts</strong>
+            ${escapeHtml(p.vacancies)}
+          </div>
+        </div>
+
+        <div class="border border-gray-300 rounded p-3 text-xs">
+          <strong class="block text-crimson mb-1">Eligibility / Qualification</strong>
+          <p>${escapeHtml(p.eligibility)}</p>
+        </div>
+
+        <div class="border border-gray-300 rounded overflow-hidden">
+          <div class="bg-charcoal text-white font-bold text-xs px-3 py-1.5">Important Links</div>
+          <table class="w-full text-xs">
+            <tr class="border-b"><td class="p-2.5 font-semibold">Apply Online / Full Notification</td><td class="p-2.5 text-right"><a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="listing-link font-bold">Click Here ↗</a></td></tr>
+            <tr class="border-b"><td class="p-2.5 font-semibold">Download Notification PDF</td><td class="p-2.5 text-right"><a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="listing-link font-bold">View / Download ↗</a></td></tr>
+            <tr><td class="p-2.5 font-semibold">Official Website</td><td class="p-2.5 text-right"><a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="listing-link font-bold">Open Portal ↗</a></td></tr>
+          </table>
         </div>
       `;
 
-      document.getElementById("copyLinkBtn").onclick = () => {
-        navigator.clipboard.writeText(item.link).then(() => {
-          document.getElementById("copyLinkBtn").textContent = "Link Copied!";
-        });
+      document.getElementById("modalBookmarkBtn").onclick = () => {
+        if (savedIds.has(p.id)) {
+          savedIds.delete(p.id);
+          showToast("Removed from Saved Bookmarks", "info");
+        } else {
+          savedIds.add(p.id);
+          showToast("Saved to Bookmarks!", "success");
+        }
+        persistSavedIds();
+        openDetailModal(p.id);
+        render();
+      };
+
+      document.getElementById("modalCopyBtn").onclick = () => {
+        const text = `${p.title}\nCategory: ${CATEGORIES[p.category]?.label}\nOrg: ${p.organization}\nLink: ${p.link}`;
+        navigator.clipboard.writeText(text).then(() => showToast("Summary copied to clipboard!", "success"));
       };
 
       const modal = document.getElementById("detailModal");
-      modal.classList.add("open");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
       modal.setAttribute("aria-hidden", "false");
     }
 
     function closeModal() {
       const modal = document.getElementById("detailModal");
-      modal.classList.remove("open");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
       modal.setAttribute("aria-hidden", "true");
     }
 
+    function bindAdminEvents() {
+      const form = document.getElementById("adminForm");
+      if (form) {
+        form.onsubmit = (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(form);
+          const record = {
+            id: editingId || `custom-${Date.now()}`,
+            title: fd.get("title").trim(),
+            category: fd.get("category"),
+            badge: fd.get("badge"),
+            organization: fd.get("organization").trim() || "Official Board",
+            postDate: fd.get("postDate"),
+            vacancies: fd.get("vacancies").trim() || "As per Notice",
+            lastDate: fd.get("lastDate").trim() || "See Notice",
+            ageLimit: fd.get("ageLimit").trim() || "As per Rules",
+            feeGen: fd.get("feeGen").trim() || "See Notice",
+            feeSc: fd.get("feeSc").trim() || "See Notice",
+            link: fd.get("link").trim() || "https://examnotify.xyz",
+            summary: fd.get("summary").trim() || fd.get("title").trim(),
+            eligibility: fd.get("eligibility").trim() || "Refer to official notification.",
+            highlight: Boolean(fd.get("highlight"))
+          };
+          if (editingId) {
+            customPosts = customPosts.map((p) => (p.id === editingId ? record : p));
+            showToast("Post updated!", "success");
+            editingId = null;
+          } else {
+            customPosts.unshift(record);
+            showToast("New post added!", "success");
+          }
+          saveCustomPosts();
+          render();
+        };
+      }
+
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      if (cancelBtn) cancelBtn.onclick = () => { editingId = null; render(); };
+
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.onclick = () => {
+          adminUnlocked = false;
+          sessionStorage.removeItem("examnotify_admin_unlocked");
+          showToast("Logged out of Admin Panel", "info");
+          render();
+        };
+      }
+
+      document.getElementById("exportJsonBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(getAllPosts(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "examnotify-posts.json";
+        a.click();
+        showToast("JSON exported!", "info");
+      };
+
+      document.getElementById("resetDemoBtn").onclick = () => {
+        customPosts = [];
+        editingId = null;
+        saveCustomPosts();
+        showToast("Custom posts cleared!", "info");
+        render();
+      };
+    }
+
+    // Event Delegation
+    document.addEventListener("click", (e) => {
+      const navBtn = e.target.closest("[data-nav]");
+      if (navBtn) {
+        const target = navBtn.dataset.nav;
+        document.getElementById("mobileNavLinks").classList.add("hidden");
+        if (target === "home" || target === "saved") {
+          currentView = target;
+        } else {
+          currentView = "category";
+          currentCategory = target;
+        }
+        render();
+        return;
+      }
+
+      const vmBtn = e.target.closest("[data-view-more]");
+      if (vmBtn) {
+        currentView = "category";
+        currentCategory = vmBtn.dataset.viewMore;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const openBtn = e.target.closest("[data-open-id]");
+      if (openBtn) {
+        openDetailModal(openBtn.dataset.openId);
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) {
+        editingId = editBtn.dataset.editId;
+        render();
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        customPosts = customPosts.filter((p) => p.id !== delBtn.dataset.deleteId);
+        saveCustomPosts();
+        showToast("Post deleted", "danger");
+        render();
+      }
+    });
+
+    document.getElementById("mobileMenuBtn").onclick = () => {
+      document.getElementById("mobileNavLinks").classList.toggle("hidden");
+    };
     document.getElementById("closeModalBtn").onclick = closeModal;
     document.getElementById("detailModal").onclick = (e) => {
       if (e.target.id === "detailModal") closeModal();
@@ -538,98 +802,51 @@
       if (e.key === "Escape") closeModal();
     });
 
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allItems.filter((item) => {
-        const matchesCat = currentFilter === "all" || item.category === currentFilter;
-        const matchesSearch = !q || item.title.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      // Top Highlights
-      const hlGrid = document.getElementById("highlightsGrid");
-      const hlItems = filtered.filter((i) => i.highlight).slice(0, 8);
-      hlGrid.innerHTML = "";
-      if (currentFilter === "all" && !q) {
-        hlGrid.style.display = "grid";
-        hlItems.forEach((item) => {
-          const div = document.createElement("div");
-          div.className = "hl-card";
-          div.textContent = item.title;
-          div.onclick = () => openDetail(item);
-          hlGrid.appendChild(div);
-        });
-      } else {
-        hlGrid.style.display = "none";
-      }
-
-      // Section Boxes
-      const grid = document.getElementById("sectionsGrid");
-      grid.innerHTML = "";
-      const categories = currentFilter === "all" ? Object.keys(CATEGORY_META) : [currentFilter];
-
-      categories.forEach((cat) => {
-        const meta = CATEGORY_META[cat];
-        const items = filtered.filter((i) => i.category === cat);
-        const card = document.createElement("div");
-        card.className = "section-card";
-
-        const header = document.createElement("div");
-        header.className = "section-header";
-        header.textContent = `${meta.title} (${items.length})`;
-        card.appendChild(header);
-        const ul = document.createElement("ul");
-        ul.className = "section-list";
-
-        if (items.length === 0) {
-          ul.innerHTML = `<li class="empty-msg">No updates found.</li>`;
-        } else {
-          items.forEach((item) => {
-            const li = document.createElement("li");
-            const btn = document.createElement("button");
-            btn.className = "item-btn";
-            btn.type = "button";
-            btn.innerHTML = `${item.title}${item.isNew ? '<span class="badge-new">NEW</span>' : ""}`;
-            btn.onclick = () => openDetail(item);
-            li.appendChild(btn);
-            ul.appendChild(li);
-          });
-        }
-
-        card.appendChild(ul);
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById("navBar").addEventListener("click", (e) => {
-      if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#navBar button").forEach((b) => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentFilter = e.target.dataset.filter;
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("categoryFilter").addEventListener("change", () => {
+      if (currentView !== "home") currentView = "home";
       render();
     });
+    document.getElementById("clearSearchBtn").onclick = () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categoryFilter").value = "all";
+      currentView = "home";
+      render();
+    };
 
-    document.getElementById("searchInput").addEventListener("input", render);
-
-    async function loadUpdates() {
-      const pill = document.getElementById("statusPill");
+    async function loadLiveUpdates() {
+      const pill = document.getElementById("liveStatusPill");
       try {
         const res = await fetch(API_URL, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        allItems = cleanItems(Array.isArray(data) ? data : []);
-        pill.textContent = `Live: ${allItems.length} Updates`;
-      } catch (err) {
-        pill.textContent = "Unable to load live feed";
-        pill.style.color = "#b91c1c";
-        pill.style.background = "#fef2f2";
-        pill.style.borderColor = "#fecaca";
+        const raw = Array.isArray(data) ? data : [];
+        const seen = new Set();
+        livePosts = raw
+          .filter((i) => {
+            if (!i?.title || !i?.link) return false;
+            const low = i.title.toLowerCase();
+            if (low.includes("sarkariresult tools") || low.includes("meditation")) return false;
+            if (seen.has(i.link)) return false;
+            seen.add(i.link);
+            return true;
+          })
+          .map(normalizeLiveItem);
+        pill.textContent = `Live: ${livePosts.length} Updates`;
+      } catch {
+        pill.textContent = "Showing Cached/Demo Data";
+        pill.className = "text-xs font-bold px-3 py-2 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-center whitespace-nowrap";
       }
       render();
     }
 
-    loadUpdates();
+    if (window.location.pathname.replace(/\/+$/, "") === "/admin" || window.location.hash === "#admin") {
+      currentView = "admin";
+    }
+
+    populateCategorySelect();
+    render();
+    loadLiveUpdates();
   </script>
 </body>
 </html>
-
